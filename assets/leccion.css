@@ -475,3 +475,4 @@ body.present .ov-side { position: static; }
 .gd-num input { font: inherit; font-weight: 800; font-size: 1.1em; width: 70px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); text-align: center; }
 .gl-prev { display: grid; gap: 6px; border-left: 4px solid var(--ink); }
 .gl-prev p { margin: 0; font-size: 1.05em; line-height: 1.5; }
+.gl-prev ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }

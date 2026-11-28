@@ -656,7 +656,7 @@
     }
     sEvents().forEach(e => { const c = e.choices[v.ev[e.id]]; if (!c) return; cost += c.cost || 0; craft += c.craft || 0; hype += c.hype || 0; risk += c.risk || 0; });
     const B = ST.budget, over = Math.max(0, cost - B);
-    const critics = Math.max(5, Math.min(98, Math.round(30 + craft * 2.2 - risk * 3 - over * 4)));
+    const critics = Math.max(5, Math.min(98, Math.round(30 + craft * ((ST.tune && ST.tune.craft) || 2.2) - risk * 3 - over * 4)));
     const audience = Math.max(5, Math.min(98, Math.round(30 + hype * 4.5 + craft - risk * 1.5 - over * 2)));
     const box = Math.round(Math.max(1, cost) * (0.5 + audience / 38) * 10) / 10;
     return { cost: Math.round(cost * 10) / 10, left: Math.round((B - cost) * 10) / 10, craft, hype, risk, fit, over, critics, audience, box };
@@ -732,6 +732,7 @@
   }
   function drawBrief(x, v, r) {
     stage.innerHTML = head(x.t, x.intro) + budgetBar(r) + `
+      ${ST.prevList ? (L2 => `<div class="panel gl-prev"><span class="eyebrow">Your films so far</span>${L2.length ? `<ul>${L2.map(f => `<li><b>${G.esc(f.title)}</b> <span class="muted">· ${G.esc(f.label)}</span></li>`).join("")}</ul>` : `<p>${G.esc(ST.prevNone || "")}</p>`}</div>`)(ST.prevList.map(f => Object.assign({ label: f.label }, G.store.get("studio." + f.id, null) || {})).filter(f => f.title)) : ""}
       ${ST.prev ? (p => `<div class="panel gl-prev"><span class="eyebrow">Last time</span>${p && p.title ? `<p>You made <b>${G.esc(p.title)}</b>${p.genre ? ", a " + G.esc(p.genre.toLowerCase()) : ""}${p.lead ? `, starring <b>${G.esc(p.lead)}</b>` : ""}. It made money, and now the studio wants more.</p>` : `<p>${G.esc(ST.prev.none || "")}</p>`}</div>`)(prevOf()) : ""}
       <div class="panel gl-how"><span class="eyebrow">How it works</span><ol>${(ST.how || []).map(h => `<li>${G.esc(h)}</li>`).join("")}</ol></div>
       <div class="db-kit">${(ST.kit || []).map(g => `<section class="panel"><span class="eyebrow">${G.esc(g.t)}</span><ul>${g.p.map(p => `<li><span>${G.esc(p)}</span>${G.sayBtn ? G.sayBtn(p.replace(/…/g, "")) : ""}</li>`).join("")}</ul></section>`).join("")}</div>
