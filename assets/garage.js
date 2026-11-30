@@ -108,7 +108,10 @@
       learned: "be going to" },
     "10": { name: "Team Racer", kind: "My team's race car", shape: "f1", body: "#c2410c", accent: "#1c1d1f", num: "10",
       hp: 1000, top: 350, zero: 2.6, about: "This is my team's car. It's faster than all my other cars, and we're going to win the next race!",
-      learned: "Comparatives, can and going to" }
+      learned: "Comparatives, can and going to" },
+    "11": { name: "Suzuka Special", kind: "Japan livery race car", shape: "f1", body: "#f5f5f5", accent: "#c8102e", num: "11",
+      hp: 1000, top: 340, zero: 2.6, about: "Drivers have to be brave in this car. You mustn't brake in the fast corners, and you don't have to stop more than once!",
+      learned: "have to / must" }
   };
   const MAX = { hp: 1000, top: 350 };
 

@@ -7,7 +7,9 @@
   const DB = C.debate || null;
   // A studio lesson (C.studio) is a game: build a film with a budget, stage by stage, and defend every choice out loud
   const ST = C.studio || null;
-  const ALL = ST ? ST.stages.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : DB ? [
+  // A mystery lesson (C.mystery): a whodunit with suspects, evidence, a timeline, deductions and an accusation
+  const MY = C.mystery || null;
+  const ALL = MY ? MY.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : ST ? ST.stages.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : DB ? [
     ...(DB.hot && DB.hot.length ? [{ id: "hot", t: "Hot takes", min: 10 }] : []),
     ...(DB.kit && DB.kit.length ? [{ id: "kit", t: "Debate toolkit", min: 8 }] : []),
     ...DB.rounds.map((r, i) => ({ id: "r" + (i + 1), t: r.t, min: r.min || 20 })),
@@ -148,6 +150,7 @@
   function draw() {
     quiz = null; clearInterval(tick);
     const id = SECS[st.sec].id;
+    if (MY) { ({ case: drawCase, suspects: drawSuspects, evidence: drawEvidence, timeline: drawTimeline, deduce: drawDeduce, accuse: drawAccuse })[id](MY.sections.find(x => x.id === id)); wirePager(); return; }
     if (ST) { drawStage(ST.stages.find(x => x.id === id)); wirePager(); return; }
     if (DB) { ({ hot: drawHot, kit: drawKit, light: drawLight, verdict: drawVerdict })[id] ? ({ hot: drawHot, kit: drawKit, light: drawLight, verdict: drawVerdict })[id]() : drawRound(+id.slice(1) - 1); wirePager(); return; }
     ({ warmup: drawWarmup, flash: drawFlash, read: drawRead, grammar: drawGrammar, frases: drawFrases, gaps: drawGaps, errors: drawErrors, translate: drawTranslate, rp: drawRP, talk: drawTalk, final: drawFinal })[SECS[st.sec].id]();
@@ -176,11 +179,12 @@
       light: () => DB.lightning.length + " motions · 45 seconds each, no prep", verdict: () => "How it went, and what to try next time"
     };
     if (ST) ST.stages.forEach(x => { desc[x.id] = () => x.blurb || ""; });
+    if (MY) MY.sections.forEach(x => { desc[x.id] = () => x.blurb || ""; });
     if (DB) DB.rounds.forEach((r, i) => { desc["r" + (i + 1)] = () => r.motions.length > 1 ? r.motions.length + " motions to choose from · " + r.kind : r.motions[0].m; });
     const ico = { words: '<path d="M4 6h16M4 12h10M4 18h13"/>', read: '<path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/>', gram: '<path d="M12 5v14M5 12h14"/>',
       rp: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11h5M16 15h4"/>', talk: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', quiz: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/>', game: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/>' };
     const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
-    const inc = ST ? [["game", (ST.name || "A film production game") + " · $" + ST.budget + "M budget"], ["talk", ST.stages.reduce((a, x) => a + (x.talk || []).length, 0) + " speaking tasks with timers"],
+    const inc = MY ? [["game", "A murder mystery game"], ["talk", MY.suspects.length + " suspects to interrogate"], ["read", MY.evidence.length + " pieces of evidence"], ["quiz", "Deductions: must have, can’t have, might have"]] : ST ? [["game", (ST.name || "A film production game") + " · $" + ST.budget + "M budget"], ["talk", ST.stages.reduce((a, x) => a + (x.talk || []).length, 0) + " speaking tasks with timers"],
       ["rp", (ST.cardsText || "Hire writers, cast, crew and cameras") + " · " + ST.stages.reduce((a, x) => a + (x.slots || []).reduce((b, sl) => b + sl.options.length, 0), 0) + " cards"], ["quiz", "No quizzes: decisions and speaking"]] : DB ? [["talk", DB.rounds.length + " timed debates"], ["rp", (DB.rounds.reduce((a, r) => a + r.motions.length, 0) + (DB.lightning || []).length) + " motions to argue"],
       ["read", "Debate toolkit · " + DB.kit.reduce((a, g) => a + g.p.length, 0) + " phrases"], ["quiz", "No quizzes: 100% speaking"]] : [["words", fl.length + " words with audio"], C.read && C.read.text ? ["read", "1 reading with " + (C.read.questions || []).length + " questions"] : null,
       C.grammar ? ["gram", "Grammar: " + C.grammar.title] : null, C.roleplay ? ["rp", "Role-play: " + C.roleplay.title] : null,
@@ -203,6 +207,7 @@
             <ol class="ov-list">${SECS.map((s, i) => `<li><button type="button" data-ov="${i}"><span class="ov-chk ${st.done.has(i) ? "on" : ""}" aria-hidden="true"></span><span class="ov-t"><b>${E(s.t)}</b><small>${E((desc[s.id] || (() => ""))())}</small></span><span class="ov-m ${minOf(s) === "Homework" ? "hw" : ""}">${minOf(s)}</span></button></li>`).join("")}</ol></section>
           ${gr ? `<section class="ov-gr"><h2>Grammar of the lesson</h2><p class="ov-gt">${E(gr.title)}</p>${ex[0] ? `<p class="ov-big">${bold(ex[0])}</p>` : ""}
             <ul>${ex.slice(1, 3).map(x => `<li>${bold(x)}</li>`).join("")}${gr.wrong && gr.right ? `<li class="ov-watch">Watch out: ${bold(gr.wrong)} → ${bold(gr.right)}</li>` : ""}</ul></section>` : ""}
+          ${MY && MY.how ? `<section><h2>How the game works</h2><ul class="ov-q">${MY.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
           ${ST && ST.how ? `<section><h2>How the game works</h2><ul class="ov-q">${ST.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
           ${DB ? `<section><h2>Tonight’s motions</h2><ul class="ov-q">${DB.rounds.flatMap(r => r.motions.map(m => `<li>${E(m.m)}</li>`)).join("")}</ul></section>` : ""}
           ${C.talk && C.talk.questions ? `<section><h2>Let's talk about</h2><ul class="ov-q">${C.talk.questions.slice(0, 4).map(q => `<li>${E(q)}</li>`).join("")}</ul></section>` : ""}
@@ -635,7 +640,12 @@
   }
   // ── Studio lesson: make a film with a budget ──
   const sKey = "studio." + C.id, M = n => "$" + (Math.round(n * 10) / 10).toLocaleString("en-US") + "M";
-  const sState = () => Object.assign({ picks: {}, ev: {}, title: "", logline: "", tagline: "" }, G.store.get(sKey, {}) || {});
+  const sState = () => {
+    const v = Object.assign({ picks: {}, ev: {}, title: "", logline: "", tagline: "" }, G.store.get(sKey, {}) || {});
+    const P = ST.prev && (ST.prev.carry || ST.prev.carryPicks) && G.store.get("studio." + ST.prev.id, null);
+    if (P) { (ST.prev.carry || []).forEach(k => { if ((v[k] == null || v[k] === "") && P[k]) v[k] = P[k]; }); (ST.prev.carryPicks || []).forEach(k => { if (!v.picks[k] && P.picks && P.picks[k]) v.picks = Object.assign({}, v.picks, { [k]: P.picks[k] }); }); }
+    return v;
+  };
   const sSave = v => G.store.set(sKey, v);
   const sAll = () => { const m = {}; ST.stages.forEach(x => (x.slots || []).forEach(sl => sl.options.forEach(o => { m[sl.key + ":" + o.id] = Object.assign({ slot: sl.key }, o); }))); return m; };
   // Each game names its own stats and the card that gives the "fits" bonus (genre, team style…)
@@ -643,7 +653,7 @@
   const sEvents = () => (ST.stages.find(x => x.kind === "events") || { events: [] }).events;
   // A sequel remembers the first game: its title and its lead
   const prevOf = () => { if (!ST.prev) return null; const p = G.store.get("studio." + ST.prev.id, null); if (!p || !p.picks) return null;
-    return { genreId: p.picks.genre || "", title: p.title || "", lead: (ST.prev.leads || {})[p.picks.lead] || "", genre: (ST.prev.genres || {})[p.picks.genre] || "" }; };
+    return { genreId: p.picks.genre || "", title: p.title || "", lead: (ST.prev.leads || {})[p.picks[ST.prev.leadKey || "lead"]] || "", genre: (ST.prev.genres || {})[p.picks.genre] || "", result: p.result || null }; };
   const pick = (v, key) => { const o = sAll()[key + ":" + v.picks[key]] || null; if (!o || !o.ask) return o;
     const pv = o.ask === "leadName" ? (prevOf() || {}).lead : ""; return Object.assign({}, o, { name: (v[o.ask] || "").trim() || pv || o.name }); };
   function sCalc(v) {
@@ -733,7 +743,7 @@
   function drawBrief(x, v, r) {
     stage.innerHTML = head(x.t, x.intro) + budgetBar(r) + `
       ${ST.prevList ? (L2 => `<div class="panel gl-prev"><span class="eyebrow">Your films so far</span>${L2.length ? `<ul>${L2.map(f => `<li><b>${G.esc(f.title)}</b> <span class="muted">· ${G.esc(f.label)}</span></li>`).join("")}</ul>` : `<p>${G.esc(ST.prevNone || "")}</p>`}</div>`)(ST.prevList.map(f => Object.assign({ label: f.label }, G.store.get("studio." + f.id, null) || {})).filter(f => f.title)) : ""}
-      ${ST.prev ? (p => `<div class="panel gl-prev"><span class="eyebrow">Last time</span>${p && p.title ? `<p>You made <b>${G.esc(p.title)}</b>${p.genre ? ", a " + G.esc(p.genre.toLowerCase()) : ""}${p.lead ? `, starring <b>${G.esc(p.lead)}</b>` : ""}. It made money, and now the studio wants more.</p>` : `<p>${G.esc(ST.prev.none || "")}</p>`}</div>`)(prevOf()) : ""}
+      ${ST.prev ? (p => `<div class="panel gl-prev"><span class="eyebrow">Last time</span>${p && p.title && ST.prev.text ? `<p>${G.esc(ST.prev.text).replace("{title}", "<b>" + G.esc(p.title) + "</b>").replace("{lead}", "<b>" + G.esc(p.lead || "your driver") + "</b>")}${p.result ? ` Result: <b>P${p.result.p1}</b>, ${p.result.pts} points.` : ""}</p>` : p && p.title ? `<p>You made <b>${G.esc(p.title)}</b>${p.genre ? ", a " + G.esc(p.genre.toLowerCase()) : ""}${p.lead ? `, starring <b>${G.esc(p.lead)}</b>` : ""}. It made money, and now the studio wants more.</p>` : `<p>${G.esc(ST.prev.none || "")}</p>`}</div>`)(prevOf()) : ""}
       <div class="panel gl-how"><span class="eyebrow">How it works</span><ol>${(ST.how || []).map(h => `<li>${G.esc(h)}</li>`).join("")}</ol></div>
       <div class="db-kit">${(ST.kit || []).map(g => `<section class="panel"><span class="eyebrow">${G.esc(g.t)}</span><ul>${g.p.map(p => `<li><span>${G.esc(p)}</span>${G.sayBtn ? G.sayBtn(p.replace(/…/g, "")) : ""}</li>`).join("")}</ul></section>`).join("")}</div>
       ${gTalk(x)}
@@ -797,6 +807,8 @@
     let p2 = Math.max(1, Math.min(19, p1 + 3 - ((d2 && d2.craft) || 0))); if (p2 === p1) p2++;
     const PTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], pts = (PTS[p1 - 1] || 0) + (dnf ? 0 : PTS[p2 - 1] || 0);
     const verdict = p1 === 1 ? F.verdicts[0] : p1 <= 3 ? F.verdicts[1] : p1 <= 10 ? F.verdicts[2] : F.verdicts[3];
+    if (!v.result || v.result.p1 !== p1 || v.result.pts !== pts) { const w = sState(); w.result = { p1, p2: dnf ? null : p2, pts }; sSave(w); }
+    const before = ST.prev && (prevOf() || {}).result;
     const others = F.rivals.slice(), rows = [];
     for (let pos = 1; pos <= 12; pos++) {
       if (pos === p1) rows.push([pos, d1 ? d1.name : "Driver 1", team, true]);
@@ -817,6 +829,7 @@
         <div class="gl-score">
           <div class="gl-verd"><span class="eyebrow">${G.esc(F.track)}</span><b>${verdict}</b></div>
           <div class="gl-nums"><div><b>P${p1}</b><span>${G.esc(d1 ? d1.name.split(" ")[0] : "Driver 1")}</span></div><div><b>${dnf ? "Out" : "P" + p2}</b><span>${G.esc(d2 ? d2.name.split(" ")[0] : "Driver 2")}</span></div><div><b>${pts}</b><span>Points</span></div><div><b>${r.audience}%</b><span>Fans</span></div></div>
+          ${before ? `<p class="gl-champ">Championship after ${G.esc(F.round || "this round")}: <b>${before.pts + pts} points</b> <span>(last race ${before.pts} + this race ${pts})</span></p>` : ""}
           <ol class="gl-res">${rows.map(([pos, n, t, me]) => `<li class="${me ? "me" : ""}"><b>${pos}</b><span>${G.esc(n)}</span><small>${G.esc(t)}</small></li>`).join("")}${dnf ? `<li class="me out"><b>–</b><span>${G.esc(d2 ? d2.name : "Driver 2")}</span><small>Out of the race</small></li>` : ""}</ol>
           <div class="gl-revs">${H.slice(0, 3).map((q, i) => `<blockquote><p>“${G.esc(q)}”</p><cite>${G.esc(F.outlets[i])}</cite></blockquote>`).join("")}</div>
         </div>
@@ -827,6 +840,94 @@
       passLesson("Race finished");
       stage.querySelector("#glDone").textContent = "Race finished ✓";
     };
+    wireTimer(stage);
+  }
+
+  // ── Mystery lesson ──
+  const mKey = "mystery." + C.id;
+  const mState = () => Object.assign({ notes: {}, sus: {}, open: [], order: null, drill: {}, acc: {}, told: false }, G.store.get(mKey, {}) || {});
+  const mSave = v => G.store.set(mKey, v);
+  const mTalk = x => (x.talk || []).length ? `<div class="panel gl-talk"><span class="eyebrow">${G.esc(x.task || "Talk it through")}</span><ol>${x.talk.map(q => `<li>${G.esc(q)}</li>`).join("")}</ol>${x.timer ? timer(x.timer) : ""}
+      ${isTeacher() && (x.push || []).length ? `<div class="tnotes" style="display:grid;gap:6px"><span class="eyebrow">For the teacher · only you see this</span><ul>${x.push.map(n => `<li>${G.esc(n)}</li>`).join("")}</ul></div>` : ""}</div>` : "";
+  function drawCase(x) {
+    const F = MY.file;
+    stage.innerHTML = head(x.t, x.intro) + `
+      <div class="my-file"><div class="my-stamp">Case file</div><h3>${G.esc(MY.title)}</h3>
+        <dl>${F.map(([k, v]) => `<div><dt>${G.esc(k)}</dt><dd>${G.esc(v)}</dd></div>`).join("")}</dl>
+        ${MY.story.map(p => `<p>${G.esc(p)}</p>`).join("")}</div>
+      <div class="panel gl-how"><span class="eyebrow">How it works</span><ol>${MY.how.map(h => `<li>${G.esc(h)}</li>`).join("")}</ol></div>
+      <div class="db-kit">${MY.kit.map(g => `<section class="panel"><span class="eyebrow">${G.esc(g.t)}</span><ul>${g.p.map(p => `<li><span>${G.esc(p)}</span>${G.sayBtn ? G.sayBtn(p.replace(/…/g, "")) : ""}</li>`).join("")}</ul></section>`).join("")}</div>
+      ${mTalk(x)}` + pager();
+    wireTimer(stage);
+  }
+  function drawSuspects(x) {
+    const v = mState(), t = isTeacher(), LV = ["Innocent", "Not sure", "Suspicious"];
+    stage.innerHTML = head(x.t, x.intro) + `<div class="my-sus">${MY.suspects.map(p => `<article class="my-card lv${v.sus[p.id] == null ? "" : v.sus[p.id]}" id="s-${p.id}">
+        <div class="my-top"><span class="my-ini" aria-hidden="true">${G.esc(p.name.split(" ").map(w => w[0]).join("").slice(0, 2))}</span><div><h3>${G.esc(p.name)}</h3><small>${G.esc(p.role)}</small></div></div>
+        <p>${G.esc(p.about)}</p>
+        <p class="my-ali"><b>Says:</b> “${G.esc(p.alibi)}”</p>
+        <div class="my-lv" role="group" aria-label="How suspicious?">${LV.map((l, i) => `<button type="button" data-s="${p.id}" data-l="${i}" class="${v.sus[p.id] === i ? "on" : ""}">${l}</button>`).join("")}</div>
+        <details><summary>Questions to ask</summary><ul>${p.ask.map(q => `<li>${G.esc(q)}</li>`).join("")}</ul></details>
+        <label class="my-note"><span class="eyebrow">Your notes</span><textarea data-n="${p.id}" rows="2" placeholder="What did they say? What doesn’t add up?">${G.esc(v.notes[p.id] || "")}</textarea></label>
+        ${t ? `<div class="tnotes my-secret"><span class="eyebrow">Play this character · only you see this</span><p>${G.esc(p.secret)}</p></div>` : ""}</article>`).join("")}</div>
+      ${mTalk(x)}` + pager();
+    stage.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const w = mState(); w.sus[b.dataset.s] = +b.dataset.l; mSave(w); const c = stage.querySelector("#s-" + b.dataset.s); c.className = "my-card lv" + b.dataset.l; c.querySelectorAll("[data-s]").forEach(y => y.classList.toggle("on", y === b)); });
+    stage.querySelectorAll("[data-n]").forEach(a => a.oninput = () => { const w = mState(); w.notes[a.dataset.n] = a.value.slice(0, 600); mSave(w); });
+    wireTimer(stage);
+  }
+  function drawEvidence(x) {
+    const v = mState(), t = isTeacher(), y = window.scrollY;
+    stage.innerHTML = head(x.t, x.intro) + `<div class="db-row"><button type="button" class="btn primary sm" id="evNext" ${v.open.length >= MY.evidence.length ? "disabled" : ""}>Open the next piece of evidence</button><span class="muted">${v.open.length} of ${MY.evidence.length} opened</span></div>
+      <div class="my-ev">${MY.evidence.map((e, i) => { const o = v.open.includes(i); return `<article class="my-clue${o ? " open" : ""}"><span class="my-no">${String(i + 1).padStart(2, "0")}</span>
+        <div><h3>${G.esc(e.t)}</h3>${o ? `<p>${G.esc(e.text)}</p><p class="my-ask">${G.esc(e.ask || "What must have happened? What can’t have happened?")}</p>${t && e.means ? `<div class="tnotes"><span class="eyebrow">What it means · only you see this</span><p>${G.esc(e.means)}</p></div>` : ""}`
+          : `<button type="button" class="btn sm" data-o="${i}">Open</button>`}</div></article>`; }).join("")}</div>
+      ${mTalk(x)}` + pager();
+    const open = i => { const w = mState(); if (!w.open.includes(i)) w.open.push(i); mSave(w); G.sfx && G.sfx("pop"); drawEvidence(x); wirePager(); window.scrollTo(0, y); };
+    stage.querySelectorAll("[data-o]").forEach(b => b.onclick = () => open(+b.dataset.o));
+    const nx = stage.querySelector("#evNext"); nx.onclick = () => { const i = MY.evidence.findIndex((_, k) => !mState().open.includes(k)); if (i >= 0) open(i); };
+    wireTimer(stage);
+  }
+  function drawTimeline(x) {
+    const v = mState(), N = MY.timeline.length;
+    if (!v.order || v.order.length !== N) { const o = MY.timeline.map((_, i) => i); for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } v.order = o; mSave(v); }
+    const paint = (checked) => {
+      const w = mState(), ok = w.order.filter((k, i) => k === i).length;
+      stage.querySelector("#tl").innerHTML = w.order.map((k, i) => `<li class="${checked ? (k === i ? "ok" : "no") : ""}"><span class="my-pos">${i + 1}</span><span>${G.esc(MY.timeline[k])}</span>
+        <span class="my-mv"><button type="button" data-up="${i}" aria-label="Move up" ${i ? "" : "disabled"}>↑</button><button type="button" data-dn="${i}" aria-label="Move down" ${i < N - 1 ? "" : "disabled"}>↓</button></span></li>`).join("");
+      stage.querySelector("#tlOut").textContent = checked ? (ok === N ? "Perfect: that’s exactly what happened." : `${ok} of ${N} in the right place. Look at the evidence again.`) : "";
+      const mv = (i, d) => { const z = mState(); [z.order[i], z.order[i + d]] = [z.order[i + d], z.order[i]]; mSave(z); paint(false); };
+      stage.querySelectorAll("[data-up]").forEach(b => b.onclick = () => mv(+b.dataset.up, -1));
+      stage.querySelectorAll("[data-dn]").forEach(b => b.onclick = () => mv(+b.dataset.dn, 1));
+    };
+    stage.innerHTML = head(x.t, x.intro) + `<ol class="my-tl" id="tl"></ol>
+      <div class="db-row"><button type="button" class="btn primary sm" id="tlCheck">Check the order</button><button type="button" class="btn sm" id="tlShow">Show the answer</button><span class="muted" id="tlOut" aria-live="polite"></span></div>
+      ${mTalk(x)}` + pager();
+    paint(false);
+    stage.querySelector("#tlCheck").onclick = () => paint(true);
+    stage.querySelector("#tlShow").onclick = () => { const z = mState(); z.order = MY.timeline.map((_, i) => i); mSave(z); paint(true); };
+    wireTimer(stage);
+  }
+  function drawDeduce(x) {
+    const v = mState(), OPT = ["must have", "might have", "can’t have"];
+    stage.innerHTML = head(x.t, x.intro) + `<div class="panel" style="display:grid;gap:4px"><span class="eyebrow">The rule</span><p style="margin:0"><b>must have + past participle</b> = I’m sure it happened. <b>can’t have</b> = I’m sure it didn’t. <b>might / could have</b> = it’s possible.</p></div>
+      <ol class="my-dd">${MY.deduce.map((d, i) => { const a = v.drill[i]; return `<li class="${a == null ? "" : a === d.a ? "ok" : "no"}"><p>${G.esc(d.s).replace("___", `<b class="my-gap">${a == null ? "_____" : G.esc(OPT[a])}</b>`)}</p>
+        <div class="my-opts">${OPT.map((o, k) => `<button type="button" data-d="${i}" data-k="${k}" class="${a === k ? "on" : ""}" ${a != null ? "disabled" : ""}>${o}</button>`).join("")}</div>
+        ${a != null ? `<small>${a === d.a ? "Right. " : `It’s “${OPT[d.a]}”. `}${G.esc(d.why)}</small>` : ""}</li>`; }).join("")}</ol>
+      <p class="muted" id="ddScore">${Object.keys(v.drill).length ? `${MY.deduce.filter((d, i) => v.drill[i] === d.a).length} of ${MY.deduce.length} right` : ""}</p>
+      ${mTalk(x)}` + pager();
+    stage.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const w = mState(); w.drill[b.dataset.d] = +b.dataset.k; mSave(w); G.sfx && G.sfx(+b.dataset.k === MY.deduce[+b.dataset.d].a ? "win" : "pop"); const y = window.scrollY; drawDeduce(x); wirePager(); window.scrollTo(0, y); });
+    wireTimer(stage);
+  }
+  function drawAccuse(x) {
+    const v = mState(), A = MY.answer, sel = (k, list) => `<label><span class="eyebrow">${k === "who" ? "Who did it?" : k === "why" ? "Why?" : "How?"}</span><select data-a="${k}"><option value="">Choose…</option>${list.map((o, i) => `<option value="${i}" ${v.acc[k] === i ? "selected" : ""}>${G.esc(o)}</option>`).join("")}</select></label>`;
+    const res = v.told ? (() => { const ok = ["who", "why", "how"].filter(k => v.acc[k] === A[k]).length; return `<div class="my-verd ${ok === 3 ? "win" : ""}"><span class="eyebrow">The truth</span><b>${ok === 3 ? "Case closed. You got it." : ok ? `${ok} of 3 right. Close, but the killer is still smiling.` : "Wrong suspect. The killer gets away… this time."}</b>
+      <ul>${["who", "why", "how"].map(k => `<li class="${v.acc[k] === A[k] ? "ok" : "no"}">${k === "who" ? "Who" : k === "why" ? "Why" : "How"}: ${G.esc(MY.options[k][A[k]])}</li>`).join("")}</ul>
+      ${MY.solution.map(p => `<p>${G.esc(p)}</p>`).join("")}</div>`; })() : "";
+    stage.innerHTML = head(x.t, x.intro) + `<div class="panel my-acc">${sel("who", MY.options.who)}${sel("why", MY.options.why)}${sel("how", MY.options.how)}</div>
+      ${mTalk(x)}
+      <div class="db-row" style="justify-content:flex-end"><button type="button" class="btn primary" id="accGo">${v.told ? "The truth is out ✓" : "Reveal the truth"}</button></div>${res}` + pager();
+    stage.querySelectorAll("[data-a]").forEach(s => s.onchange = () => { const w = mState(); w.acc[s.dataset.a] = s.value === "" ? undefined : +s.value; mSave(w); });
+    stage.querySelector("#accGo").onclick = () => { const w = mState(); if (["who", "why", "how"].some(k => w.acc[k] == null)) { stage.querySelector("#accGo").textContent = "Choose who, why and how first"; return; } w.told = true; mSave(w); passLesson("Case closed"); const y = window.scrollY; drawAccuse(x); wirePager(); window.scrollTo(0, y); };
     wireTimer(stage);
   }
 
