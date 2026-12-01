@@ -120,6 +120,18 @@ def test():
         env.fresh(pg, f"clases/leccion-{lid}.html?s=1", 500)
         check(pg.locator(".ov-hero").count() == 0, "with ?s= the lesson opens straight on a section")
 
+        # Class games: "What do you prefer?" picks the A2 or C1 deck from the lesson level
+        for gl, deck in [("11", "easy"), ("309", "hard")]:
+            env.fresh(pg, f"juegos.html?l={gl}", 500)
+            pg.click("[data-g='prefer']"); pg.wait_for_timeout(300)
+            a, b = pg.inner_text(".pf-opt.a b"), pg.inner_text(".pf-opt.b b")
+            bank = pg.evaluate(f"Object.values(LINGUA_PREFER.{deck}).flat().map(x => x.join('|'))")
+            check(a + "|" + b in bank, f"What do you prefer? uses the {deck} deck for lesson {gl}")
+            pg.click("[data-p='0']"); pg.wait_for_timeout(200)
+            check(pg.locator("#pT").count() == 1 and pg.locator(".pf-opt.a.on").count() == 1, "choosing an option starts the timer to explain why")
+            pg.click("[data-c='music']"); pg.wait_for_timeout(200)
+            check(pg.inner_text(".pf-opt.a .eb").lower() == "music", "the topic buttons switch the deck")
+
         # Garage (racing style): one car per Emiliano lesson, unlocked by passing it
         env.fresh(pg, "perfil.html", 300)
         gx = pg.evaluate("window.LINGUA.garage ? Object.keys(LINGUA.garage.CARS) : []")

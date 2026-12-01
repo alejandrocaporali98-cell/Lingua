@@ -11,10 +11,11 @@
 <link rel="stylesheet" href="assets/lingua.css">
 <script src="assets/config.js"></script>
 <script src="assets/game.js"></script>
+<script src="assets/prefer.js"></script>
 <script src="assets/vendor/supabase.js"></script>
 <script src="assets/cloud.js"></script>
 <style>
-  :root { --stage: #0b0f19; --jeo: #2346d0; --whl: #6d28d9; --jam: #be123c; --ttt: #0f766e; --race: #c2410c; --gold: #f5c518; --win: #16a34a; }
+  :root { --stage: #0b0f19; --jeo: #2346d0; --whl: #6d28d9; --jam: #be123c; --ttt: #0f766e; --race: #c2410c; --pa: #0e7490; --pb: #b45309; --gold: #f5c518; --win: #16a34a; }
   html, body { background: var(--stage); color: #fff; }
   body::before { background: var(--stage); }
   .gx { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; font-family: var(--font); }
@@ -48,7 +49,33 @@
   .chips2 { display: flex; gap: 8px; flex-wrap: wrap; }
   .sub2 { margin: 0; font-size: .95em; font-weight: 600; opacity: .8; }
   /* picker */
-  .pick { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: repeat(2, minmax(240px, 1fr)); gap: 16px; min-height: calc(100dvh - 140px); }
+  .pick { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: repeat(2, minmax(240px, 1fr)) minmax(190px, auto); gap: 16px; min-height: calc(100dvh - 140px); }
+  .gcard.wide { grid-column: 1 / -1; background: linear-gradient(105deg, var(--pa) 0 50%, var(--pb) 50% 100%); justify-content: center; }
+  .gcard.wide .art { top: 50%; right: 7%; transform: translateY(-50%); } .gcard.wide:hover .art { transform: translateY(-50%) scale(1.06); }
+  .gcard.wide p { max-width: 380px; }
+  /* what do you prefer */
+  .pf { display: grid; gap: 18px; max-width: 1240px; margin: 0 auto; }
+  .pf-cats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pf-cat { font: inherit; font-weight: 800; font-size: .92em; padding: 0 18px; min-height: 44px; border-radius: 99px; border: 0; background: rgba(255,255,255,.08); color: #c9d0dc; cursor: pointer; }
+  .pf-cat.on { background: #fff; color: var(--stage); } .pf-cat:focus-visible, .pf-opt:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .pf-vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+  .pf-opt { font: inherit; color: #fff; border: 0; border-radius: 22px; min-height: clamp(190px, 32vh, 330px); padding: clamp(20px, 3vw, 34px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; text-align: left; cursor: pointer; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .3s, filter .3s, box-shadow .2s; }
+  .pf-opt.a { background: var(--pa); } .pf-opt.b { background: var(--pb); text-align: right; align-items: flex-end; }
+  .pf-opt b { font-size: clamp(1.5em, 3.4vw, 2.7em); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .pf-opt .pf-k { font-size: .8em; font-weight: 800; opacity: .75; }
+  .pf-opt:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-4px); }
+  .pf-opt.on { box-shadow: 0 0 0 4px var(--gold); } .pf-opt.on .pf-k { opacity: 1; color: var(--gold); }
+  @media (hover: none) { .pf-opt .kb { display: none; } }
+  .pf-opt.off { opacity: .32; filter: saturate(.3); } .pf-opt:disabled { cursor: default; }
+  .pf-or { align-self: center; width: 74px; height: 74px; margin: 0 -16px; z-index: 1; border-radius: 50%; background: var(--stage); display: grid; place-items: center; font-weight: 800; font-size: 1.15em; color: var(--gold); box-shadow: 0 0 0 2px rgba(255,255,255,.14); }
+  @media (max-width: 700px) { .pf-vs { grid-template-columns: 1fr; } .pf-or { justify-self: center; margin: -18px 0; width: 60px; height: 60px; } .pf-opt { min-height: 140px; } .pf-opt.b { text-align: left; align-items: flex-start; } }
+  .pf-talk { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); }
+  .pf-push { margin: 0; padding: 14px 18px; border-radius: 14px; background: rgba(245,197,24,.12); color: #fde68a; font-weight: 700; font-size: 1.05em; }
+  .pf-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: min(680px, 100%); text-align: left; }
+  .pf-log li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.05); }
+  .pf-log li > :last-child { text-align: right; }
+  .pf-log .y { color: #fff; font-weight: 800; } .pf-log .n { color: #6b7385; font-weight: 600; } .pf-log i { font-style: normal; font-size: .72em; color: #8b95a9; font-weight: 800; letter-spacing: .08em; }
+  .enter .pf-opt { animation: popIn .5s cubic-bezier(.2,.8,.2,1) both; } .enter .pf-opt.b { animation-delay: .12s; } .enter .pf-or { animation: popIn .5s cubic-bezier(.2,.8,.2,1) both .3s; }
   @media (max-width: 900px) { .pick { grid-template-columns: 1fr 1fr; grid-template-rows: none; min-height: 0; } .gcard.big { grid-column: 1 / -1; min-height: 360px; } .gcard { min-height: 220px; } }
   @media (max-width: 560px) { .pick { grid-template-columns: 1fr; } }
   .gcard { position: relative; border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 24px; border: 0; text-align: left; font: inherit; cursor: pointer; }
@@ -265,6 +292,8 @@
       <button type="button" class="gcard" data-g="minute" style="background:var(--jam);--i:2"><svg class="art" width="130" height="130" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="66" r="44" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="12"/><circle class="drain" cx="60" cy="66" r="44" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 66)"/><rect class="knob" x="50" y="6" width="20" height="10" rx="3" fill="#fff"/></svg><b>Just a<br>Minute</b><p>No pauses, no repeating, stay on topic.</p><span class="k"><span>Fluency</span><span>5 min</span></span></button>
       <button type="button" class="gcard" data-g="ttt" style="background:var(--ttt);--i:3"><svg class="art" width="130" height="130" viewBox="0 0 120 120" aria-hidden="true"><g stroke="rgba(255,255,255,.45)" stroke-width="5" stroke-linecap="round"><path d="M44 12v96M76 12v96M12 44h96M12 76h96"/></g><g stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><path class="draw" pathLength="1" d="M18 18l18 18M36 18L18 36"/><circle class="draw" pathLength="1" cx="60" cy="60" r="10" style="animation-delay:.5s"/><path class="draw" pathLength="1" d="M84 84l18 18M102 84l-18 18" style="animation-delay:1.5s"/></g><circle class="draw" pathLength="1" cx="93" cy="27" r="10" fill="none" stroke="#f5c518" stroke-width="7" style="animation-delay:1s"/></svg><b>Tic-tac-toe</b><p>Right answer, you take the square.</p><span class="k"><span>Grammar</span><span>8 min</span></span></button>
       <button type="button" class="gcard" data-g="race" style="background:var(--race);--i:4"><svg class="art" width="170" height="110" viewBox="0 0 190 120" aria-hidden="true"><rect x="0" y="22" width="190" height="34" rx="8" fill="rgba(255,255,255,.18)"/><rect x="0" y="66" width="190" height="34" rx="8" fill="rgba(255,255,255,.18)"/><g fill="#fff"><rect x="160" y="22" width="10" height="10"/><rect x="170" y="32" width="10" height="10"/><rect x="160" y="42" width="10" height="10"/><rect x="160" y="66" width="10" height="10"/><rect x="170" y="76" width="10" height="10"/><rect x="160" y="86" width="10" height="10"/></g><g class="car1"><path d="M64 42h14M68 50h10" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><path d="M86 52a14 14 0 0 1 28 0v4H86z" fill="#fff"/></g><g class="car2"><path d="M24 86h14M28 94h10" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><path d="M46 96a14 14 0 0 1 28 0v4H46z" fill="#f5c518"/></g></svg><b>Race track</b><p>Every right answer moves your racer.</p><span class="k"><span>Vocabulary</span><span>10 min</span></span></button>
+      <button type="button" class="gcard wide" data-g="prefer" style="--i:5"><svg class="art" width="190" height="120" viewBox="0 0 190 120" aria-hidden="true"><rect x="6" y="18" width="78" height="84" rx="14" fill="rgba(255,255,255,.22)" transform="rotate(-6 45 60)"/><rect x="106" y="18" width="78" height="84" rx="14" fill="rgba(255,255,255,.22)" transform="rotate(6 145 60)"/><circle cx="95" cy="60" r="25" fill="#0b0f19"/><text x="95" y="61" text-anchor="middle" dominant-baseline="middle" fill="#f5c518" font-size="18" font-weight="800" font-family="inherit">OR</text></svg>
+        <span class="eb" style="color:var(--gold)">Music · cars · movies · series</span><b style="margin-top:6px">What do you prefer?</b><p>Two options, one choice. Pick a side and defend it.</p><span class="k"><span>Opinions</span><span>10 min</span></span></button>
     </div>`;
     app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => go(b.dataset.g));
     // the mini board plays itself: a square lights up, gets answered, another comes back
@@ -468,11 +497,77 @@
     draw();
   }
 
+  // ── What do you prefer? ──
+  function prefer() {
+    const P = window.LINGUA_PREFER || {}, lvl = /^(B2|C)/.test(String(C.nivel || "")) ? "hard" : "easy", D = (P[lvl]) || {};
+    const CATS = [["mix", "Mix"], ["music", "Music"], ["cars", "Cars"], ["movies", "Movies"], ["series", "Series"]], LBL = Object.fromEntries(CATS);
+    const ROUNDS = 8, SECS = lvl === "hard" ? 60 : 45, seenKey = "prefer.seen." + lvl;
+    const START = (P.starters || {})[lvl] || [], PUSH = (P.push || {})[lvl] || [];
+    let cat = "mix", deck = [], di = 0, phase = "pick", choice = null, timer = null, log = [], gained = 0, push = "", good = false, devilOk = false, firstDraw = true;
+    const key = x => x.a + "|" + x.b;
+    function build() {
+      const items = (cat === "mix" ? ["music", "cars", "movies", "series"] : [cat]).flatMap(c => (D[c] || []).map(x => ({ c, a: x[0], b: x[1] })));
+      const seen = new Set(G.store.get(seenKey, []) || []), done = new Set(log.map(key));
+      const rest = items.filter(x => !done.has(key(x)));
+      deck = shuffle(rest.filter(x => !seen.has(key(x)))).concat(shuffle(rest.filter(x => seen.has(key(x))))); di = 0;
+    }
+    const cur = () => deck[di % Math.max(1, deck.length)];
+    function draw() {
+      const q = cur(); if (!q) { app.innerHTML = `<p class="empty2">No questions here yet.</p>`; return; }
+      bar("What do you prefer?", `<span class="sc"><i style="background:var(--pa)">${Math.min(log.length + 1, ROUNDS)}</i>Round <b>${Math.min(log.length + 1, ROUNDS)} / ${ROUNDS}</b></span>`);
+      const other = choice == null ? "" : choice ? q.a : q.b, mine = choice == null ? "" : choice ? q.b : q.a;
+      const opt = (k, t) => `<button type="button" class="pf-opt ${k ? "b" : "a"} ${choice === k ? "on" : choice != null ? "off" : ""}" data-p="${k}" ${choice != null ? "disabled" : ""}><span class="eb">${esc(LBL[q.c])}</span><b>${esc(t)}</b><span class="pf-k">${choice === k ? "✓ Your pick" : choice == null ? `<span class="kb">Press ${k + 1}</span>` : ""}</span></button>`;
+      let panel;
+      if (phase === "pick") panel = `<span class="eb" style="color:var(--gold)">${esc(first(me()))}, choose one</span><p class="bigq" style="font-size:clamp(1.2em,2vw,1.6em)">No “both”, no “neither”. Pick a side!</p><p class="sub2">Then you have ${SECS} seconds to explain why.</p>`;
+      else if (phase === "why") panel = `<span class="eb" style="color:var(--gold)">You chose ${esc(mine)} · now say why</span>
+        <div class="tring"><span id="pT"></span><div class="chips2">${START.map(s => `<span class="chip2">${esc(s)}</span>`).join("")}</div></div>
+        <p class="pf-push" id="pPushTxt" ${push ? "" : "hidden"}><span class="eb" style="display:block;margin-bottom:4px">${esc(first(teacher()))} pushes back</span><span>${esc(push)}</span></p>
+        <div class="acts"><button type="button" class="pill" id="pPush">${push ? "Another push" : "Push back"}</button><button type="button" class="pill" id="pDevil">Devil’s advocate</button><button type="button" class="pill g" id="pGood" ${good ? "disabled" : ""}>${good ? "Convincing ✓" : "✓ Convincing"}</button><button type="button" class="pill w" id="pNext">${log.length + 1 >= ROUNDS ? "See results" : "Next →"}</button></div>`;
+      else panel = `<span class="eb" style="color:var(--gold)">Devil’s advocate · now defend ${esc(other)}</span><p class="bigq" style="font-size:clamp(1.2em,2vw,1.6em)">Change sides. Give the best argument for the option you didn’t choose.</p>
+        <div class="tring"><span id="pT"></span><div class="chips2">${(lvl === "hard" ? ["To be fair, …", "The best case for… is…", "I can see why people…"] : ["But… is good because…", "Some people like… because…"]).map(s => `<span class="chip2">${esc(s)}</span>`).join("")}</div></div>
+        <div class="acts"><button type="button" class="pill g" id="pDok" ${devilOk ? "disabled" : ""}>${devilOk ? "Nailed it ✓" : "✓ Nailed it"}</button><button type="button" class="pill w" id="pNext">${log.length + 1 >= ROUNDS ? "See results" : "Next →"}</button></div>`;
+      app.innerHTML = `<div class="pf"><div class="pf-cats" role="group" aria-label="Topic">${CATS.map(([k, l]) => `<button type="button" class="pf-cat ${cat === k ? "on" : ""}" data-c="${k}" aria-pressed="${cat === k}">${l}</button>`).join("")}</div>
+        <div class="pf-vs">${opt(0, q.a)}<span class="pf-or" aria-hidden="true">OR</span>${opt(1, q.b)}</div>
+        <section class="blk pf-talk" id="pPanel">${panel}</section></div>`;
+      if (firstDraw) { enter(true); setTimeout(() => enter(false), 1000); firstDraw = false; }
+      app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { if (cat === b.dataset.c) return; if (timer) timer.pause(); cat = b.dataset.c; build(); reset(); firstDraw = true; draw(); });
+      app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => choose(+b.dataset.p));
+      const $ = i => document.getElementById(i);
+      if (phase !== "pick") { timer = countdown($("pT"), phase === "why" ? SECS : 30, "#f5c518"); timer.start(); stopAll = () => timer && timer.pause(); }
+      if ($("pPush")) $("pPush").onclick = () => { const left = PUSH.filter(x => x !== push); push = left[Math.random() * left.length | 0] || ""; G.sfx && G.sfx("pop"); const b = $("pPushTxt"); b.hidden = false; b.lastElementChild.textContent = push; replay(b, "fresh"); $("pPush").textContent = "Another push"; };
+      if ($("pGood")) $("pGood").onclick = () => { if (good) return; good = true; xp(5, "Good argument"); gained += 5; G.sfx && G.sfx("ok"); $("pGood").disabled = true; $("pGood").textContent = "Convincing ✓"; };
+      if ($("pDevil")) $("pDevil").onclick = () => { if (timer) timer.pause(); phase = "devil"; G.sfx && G.sfx("pop"); draw(); };
+      if ($("pDok")) $("pDok").onclick = () => { if (devilOk) return; devilOk = true; xp(10, "Devil’s advocate"); gained += 10; win(); $("pDok").disabled = true; $("pDok").textContent = "Nailed it ✓"; };
+      if ($("pNext")) { $("pNext").onclick = next; }
+    }
+    function reset() { phase = "pick"; choice = null; push = ""; good = false; devilOk = false; }
+    function choose(k) { if (choice != null) return; choice = k; phase = "why"; G.sfx && G.sfx("ok"); draw(); const n = document.getElementById("pNext"); if (n) n.focus(); }
+    function next() {
+      if (timer) timer.pause();
+      const q = cur(); log.push({ a: q.a, b: q.b, c: q.c, k: choice, good, devil: devilOk });
+      const seen = (G.store.get(seenKey, []) || []).filter(x => x !== key(q)); seen.push(key(q)); G.store.set(seenKey, seen.slice(-200));
+      if (log.length >= ROUNDS) return over();
+      di++; if (di >= deck.length) build(); reset(); draw(); window.scrollTo(0, 0);
+    }
+    function over() {
+      stopAll = () => {}; const bonus = 20; xp(bonus, "What do you prefer?"); gained += bonus; win();
+      bar("What do you prefer?", "");
+      app.innerHTML = `<div class="over pnl2"><span class="eb" style="color:var(--gold)">${esc(first(me()))}’s taste in ${log.length} choices</span><h2>${log.filter(x => x.good).length} convincing argument${log.filter(x => x.good).length === 1 ? "" : "s"}</h2><p class="sub2">+${gained} XP${log.some(x => x.devil) ? " · " + log.filter(x => x.devil).length + " devil’s advocate" : ""}</p>
+        <ul class="pf-log">${log.map(x => `<li><span class="${x.k === 0 ? "y" : "n"}">${x.k === 0 ? "✓ " : ""}${esc(x.a)}</span><i>${esc(LBL[x.c].toUpperCase())}</i><span class="${x.k === 1 ? "y" : "n"}">${x.k === 1 ? "✓ " : ""}${esc(x.b)}</span></li>`).join("")}</ul>
+        <p class="sub2">Talk about it: which choice was the hardest? Which one surprised your teacher?</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button type="button" class="pill w" id="again">Play again</button><button type="button" class="pill" id="back">Other games</button></div></div>`;
+      document.getElementById("again").onclick = () => { log = []; gained = 0; build(); reset(); firstDraw = true; draw(); };
+      document.getElementById("back").onclick = () => go("");
+    }
+    window.onkeydown = e => { if (location.hash !== "#prefer" || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (phase === "pick" && (e.key === "1" || e.key === "2")) choose(+e.key - 1); };
+    build(); draw();
+  }
+
   function route() {
     stopAll(); stopAll = () => {}; window.onkeydown = null; enter(false);
     const h = location.hash.slice(1);
     if (!C) return;
-    ({ jeopardy, wheel, minute, ttt, race }[h] || pick)();
+    ({ jeopardy, wheel, minute, ttt, race, prefer }[h] || pick)();
     window.scrollTo(0, 0);
   }
 
