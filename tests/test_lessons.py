@@ -131,6 +131,8 @@ def test():
             check(pg.locator("#pT").count() == 1 and pg.locator(".pf-opt.a.on").count() == 1, "choosing an option starts the timer to explain why")
             pg.click("[data-c='music']"); pg.wait_for_timeout(200)
             check(pg.inner_text(".pf-opt.a .eb").lower() == "music", "the topic buttons switch the deck")
+            pg.click("[data-c='food']"); pg.wait_for_timeout(150); pg.click("[data-c='life']"); pg.wait_for_timeout(150)
+            check(pg.inner_text(".pf-opt.a .eb").lower() == "situations", "Food and Situations are topics too")
 
         # Garage (racing style): one car per Emiliano lesson, unlocked by passing it
         env.fresh(pg, "perfil.html", 300)
