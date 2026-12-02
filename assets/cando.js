@@ -12,6 +12,7 @@ window.LINGUA_CANDO = {
   "09": ["Hablar de sus planes: a dónde va a ir, qué va a llevar y qué va a hacer.", "Talk about his plans: where he’s going to go, what he’s going to bring and do."],
   "10": ["Tomar decisiones sencillas en inglés y explicar por qué, usando comparativos, can y going to.", "Make simple decisions in English and say why, using comparatives, can and going to."],
   "11": ["Hablar de reglas y obligaciones: lo que tiene que hacer, lo que no debe hacer y lo que no es necesario.", "Talk about rules: what he has to do, what he mustn’t do and what he doesn’t have to do."],
+  "12": ["Hablar de habilidades (can / can’t) y comparar con comparativos y superlativos.", "Talk about abilities (can / can’t) and compare things with comparatives and superlatives."],
   "101": ["Hablar de la música que le gusta y recomendarla.", "Talk about the music she loves and recommend it."],
   "102": ["Contar de qué trata una serie y recomendarla.", "Explain what a series is about and recommend it."],
   "103": ["Usar los tiempos verbales más comunes juntos y sin confundirlos.", "Use the most common tenses together without mixing them up."],
@@ -44,10 +45,12 @@ window.LINGUA_CANDO = {
   "307": ["Negociar con un estudio en inglés y comparar con precisión: mejor, más oscura, no tan buena como la original.", "Negotiate with a studio in English and compare precisely: better, darker, not as good as the original."],
   "308": ["Hablar de su propia obra en entrevistas, responder preguntas difíciles con diplomacia y reportar lo que dijeron otros.", "Talk about his own work in interviews, handle difficult questions diplomatically and report what others said."],
   "309": ["Interrogar, sacar conclusiones sobre el pasado (must have, can’t have, might have) y narrar una historia en orden.", "Interrogate, draw conclusions about the past (must have, can’t have, might have) and tell a story in order."],
+  "310": ["Argumentar como en un juicio: abrir un caso, interrogar testigos, objetar y cerrar con un alegato convincente.", "Argue like a lawyer: open a case, question witnesses, object and close with a convincing argument."],
   "311": ["Hablar de instrumentos, sonido y equipo como un músico.", "Talk about instruments, sound and gear like a musician."],
   "312": ["Explicar por qué una canción funciona, no solo si le gusta.", "Explain why a song works, not just whether he likes it."],
   "313": ["Explicar cómo funciona la industria musical y dar opiniones con fuerza.", "Explain how the music industry works and give strong opinions."],
   "314": ["Narrar un concierto con detalle: el sonido, el público y el ambiente.", "Describe a live show in vivid detail: the sound, the crowd and the atmosphere."],
   "315": ["Debatir en inglés sobre temas generales y responder al momento.", "Debate general topics in English and answer back on the spot."],
-  "316": ["Tomar decisiones de producción musical en inglés y defenderlas: sonido, productor, colaboraciones y lanzamiento.", "Make and defend music production decisions in English: sound, producer, features and release."]
+  "316": ["Tomar decisiones de producción musical en inglés y defenderlas: sonido, productor, colaboraciones y lanzamiento.", "Make and defend music production decisions in English: sound, producer, features and release."],
+  "317": ["Interrogar, sacar conclusiones sobre el pasado (must have, can’t have, might have) y reportar lo que otros dijeron.", "Interrogate, draw conclusions about the past and report what other people said."]
 };

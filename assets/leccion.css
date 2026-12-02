@@ -338,6 +338,9 @@ body.present .ov-side { position: static; }
 .db-side { display: grid; gap: 10px; }
 .db-side p { margin: 0; }
 .db-you { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--brand-soft, #e8edff); color: var(--ink); }
+.db-wit { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.db-wit .panel { display: grid; gap: 8px; align-content: start; } .db-wit h4 { margin: 0; font-size: 1.1em; } .db-wit p { margin: 0; } .db-wit ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .94em; }
+.db-play { padding: 10px 12px; border-radius: 10px; background: var(--badge-soft); border: 1px solid var(--badge-line); font-size: .92em; } .db-play .eyebrow { display: block; margin-bottom: 4px; }
 .db-ideas { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--surface); }
 .db-ideas summary { cursor: pointer; font-weight: 800; }
 .db-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px; }
@@ -415,6 +418,10 @@ body.present .ov-side { position: static; }
 .gl-poster.g-heist { background: linear-gradient(160deg, #141414, #2b0b0b 70%); color: #fafafa; }
 .gl-poster.g-drama { background: linear-gradient(180deg, #44503f, #1f2620); color: #f1eee4; }
 .gl-poster.g-horror { background: radial-gradient(circle at 50% 30%, #4a0d0d, #120303 70%); color: #f3dede; }
+.gl-poster.g-racing { background: linear-gradient(170deg, #111827, #1f2937 55%, #991b1b); color: #fef2f2; }
+.gl-poster.g-platform { background: linear-gradient(180deg, #38bdf8, #0369a1 60%, #052e4a); color: #f0f9ff; }
+.gl-poster.g-fighting { background: radial-gradient(circle at 50% 35%, #ea580c, #7c2d12 55%, #1c0a03); color: #fff7ed; }
+.gl-poster.g-rpg { background: linear-gradient(180deg, #166534, #052e16 70%); color: #ecfdf5; }
 .gl-score { display: grid; gap: 14px; }
 .gl-verd b { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(1.5em, 3.4vw, 2em); line-height: 1.1; margin-top: 4px; }
 .gl-nums { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }

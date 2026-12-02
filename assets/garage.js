@@ -111,7 +111,10 @@
       learned: "Comparatives, can and going to" },
     "11": { name: "Suzuka Special", kind: "Japan livery race car", shape: "f1", body: "#f5f5f5", accent: "#c8102e", num: "11",
       hp: 1000, top: 340, zero: 2.6, about: "Drivers have to be brave in this car. You mustn't brake in the fast corners, and you don't have to stop more than once!",
-      learned: "have to / must" }
+      learned: "have to / must" },
+    "12": { name: "Boss Mode", kind: "Video game hypercar", shape: "hyper", body: "#111827", accent: "#22d3ee", num: "12",
+      hp: 1500, top: 420, zero: 2.0, about: "It's the fastest car in the game. It can jump over the final boss, but it can't stop!",
+      learned: "can / can't, comparatives and superlatives" }
   };
   const MAX = { hp: 1000, top: 350 };
 

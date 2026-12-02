@@ -180,7 +180,7 @@
     };
     if (ST) ST.stages.forEach(x => { desc[x.id] = () => x.blurb || ""; });
     if (MY) MY.sections.forEach(x => { desc[x.id] = () => x.blurb || ""; });
-    if (DB) DB.rounds.forEach((r, i) => { desc["r" + (i + 1)] = () => r.motions.length > 1 ? r.motions.length + " motions to choose from · " + r.kind : r.motions[0].m; });
+    if (DB) DB.rounds.forEach((r, i) => { desc["r" + (i + 1)] = () => r.blurb || (r.motions.length > 1 ? r.motions.length + " motions to choose from · " + r.kind : r.motions[0].m); });
     const ico = { words: '<path d="M4 6h16M4 12h10M4 18h13"/>', read: '<path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/>', gram: '<path d="M12 5v14M5 12h14"/>',
       rp: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11h5M16 15h4"/>', talk: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', quiz: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/>', game: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/>' };
     const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
@@ -209,7 +209,7 @@
             <ul>${ex.slice(1, 3).map(x => `<li>${bold(x)}</li>`).join("")}${gr.wrong && gr.right ? `<li class="ov-watch">Watch out: ${bold(gr.wrong)} → ${bold(gr.right)}</li>` : ""}</ul></section>` : ""}
           ${MY && MY.how ? `<section><h2>How the game works</h2><ul class="ov-q">${MY.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
           ${ST && ST.how ? `<section><h2>How the game works</h2><ul class="ov-q">${ST.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
-          ${DB ? `<section><h2>Tonight’s motions</h2><ul class="ov-q">${DB.rounds.flatMap(r => r.motions.map(m => `<li>${E(m.m)}</li>`)).join("")}</ul></section>` : ""}
+          ${DB ? `<section><h2>${E(DB.motionsTitle || "Tonight’s motions")}</h2><ul class="ov-q">${DB.rounds.flatMap(r => r.motions.map(m => `<li>${E(m.m)}</li>`)).join("")}</ul></section>` : ""}
           ${C.talk && C.talk.questions ? `<section><h2>Let's talk about</h2><ul class="ov-q">${C.talk.questions.slice(0, 4).map(q => `<li>${E(q)}</li>`).join("")}</ul></section>` : ""}
         </div>
         <aside class="ov-side">
@@ -567,30 +567,34 @@
   }
   // A debate round: choose a motion, get a side, prepare, speak against the clock
   function drawRound(i) {
-    const R = DB.rounds[i], k = "r" + i, teacher = isTeacher();
-    let pick = Math.min(dGet(k + ".m", 0), R.motions.length - 1);
+    // A round can continue an earlier round's case (caseFrom), name the sides (sides) and bring witnesses your teacher plays (witnesses)
+    const R = DB.rounds[i], k = "r" + i, teacher = isTeacher(), CF = R.caseFrom != null ? DB.rounds[R.caseFrom] : null, ck = CF ? "r" + R.caseFrom : k;
+    const MS = CF ? CF.motions : R.motions, SD = R.sides || (CF && CF.sides) || null, sideName = s => SD ? (s === "for" ? SD[0] : SD[1]) : s === "for" ? "FOR" : "AGAINST";
+    const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    let pick = Math.min(dGet(ck + ".m", 0), MS.length - 1);
     stage.innerHTML = head(R.t, R.intro) + `
       <div class="db-format"><span class="eyebrow">Format · ${G.esc(R.kind)}</span><ol>${R.steps.map(([l, n, who]) => `<li><b>${G.esc(l)}</b><span>${mmss(n)}${who ? " · " + G.esc(who) : ""}</span></li>`).join("")}</ol></div>
-      ${R.motions.length > 1 ? `<div class="db-tabs" role="tablist" aria-label="Choose a motion">${R.motions.map((m, j) => `<button type="button" role="tab" data-m="${j}">Motion ${"ABC"[j]}</button>`).join("")}</div>` : ""}
+      ${!CF && MS.length > 1 ? `<div class="db-tabs" role="tablist" aria-label="Choose a motion">${MS.map((m, j) => `<button type="button" role="tab" data-m="${j}">${G.esc(R.tabLabel || "Motion")} ${"ABCD"[j]}</button>`).join("")}</div>` : ""}
       <div id="mot"></div>
       ${timer(R.steps.map(([l, n]) => [l, n]).filter((x, j, a) => a.findIndex(y => y[0] === x[0]) === j))}
       <div class="panel" style="display:grid;gap:10px"><span class="eyebrow">Record your closing statement</span><p class="muted" style="margin:0;font-size:.92em">Say it again at home, cleaner and stronger. Your teacher will listen.</p><div class="db-rec"></div></div>` + pager();
     const paint = () => {
-      const M = R.motions[pick], side = dGet(k + ".side." + pick, "");
+      const M = MS[pick], side = dGet(ck + ".side." + pick, "");
       stage.querySelectorAll("[data-m]").forEach(b => { b.classList.toggle("on", +b.dataset.m === pick); b.setAttribute("aria-selected", +b.dataset.m === pick); });
-      stage.querySelector("#mot").innerHTML = `<div class="db-motion"><span class="eyebrow">The motion</span><h3>${G.esc(M.m)}</h3>${M.ctx ? `<p>${G.esc(M.ctx)}</p>` : ""}</div>
-        <div class="db-side">${R.swap
+      stage.querySelector("#mot").innerHTML = `<div class="db-motion"><span class="eyebrow">${G.esc(R.motionLabel || (CF && CF.motionLabel) || "The motion")}</span><h3>${G.esc(M.m)}</h3>${M.ctx ? `<p>${G.esc(M.ctx)}</p>` : ""}</div>
+        <div class="db-side">${CF ? (side ? `<p class="db-you">You’re <b>${G.esc(sideName(side))}</b>.</p>` : `<p class="db-you">Choose your side in ${G.esc(CF.t)} first.</p>`) : R.swap
           ? `<p><b>First, in one sentence: what do you really think?</b> Then you argue the other side, as if you believed it.</p><div class="db-row"><button type="button" class="btn sm" data-s="against">I agree with it</button><button type="button" class="btn sm" data-s="for">I disagree with it</button></div>`
-          : `<div class="db-row"><button type="button" class="btn sm" data-coin>Toss a coin for sides</button><button type="button" class="btn sm" data-s="for">I’ll argue for</button><button type="button" class="btn sm" data-s="against">I’ll argue against</button></div>`}
-          ${side ? `<p class="db-you">You’re arguing <b>${side === "for" ? "FOR" : "AGAINST"}</b> the motion.${R.swap ? " Make it convincing." : ""}</p>` : ""}</div>
-        <details class="db-ideas"><summary>Stuck? Starter ideas for both sides</summary><div class="db-cols"><div><b>For</b><ul>${M.for.map(x => `<li>${G.esc(x)}</li>`).join("")}</ul></div><div><b>Against</b><ul>${M.against.map(x => `<li>${G.esc(x)}</li>`).join("")}</ul></div></div></details>
+          : `<div class="db-row"><button type="button" class="btn sm" data-coin>Toss a coin for sides</button><button type="button" class="btn sm" data-s="for">${SD ? "I’ll be " + G.esc(SD[0]) : "I’ll argue for"}</button><button type="button" class="btn sm" data-s="against">${SD ? "I’ll be " + G.esc(SD[1]) : "I’ll argue against"}</button></div>`}
+          ${side && !CF ? `<p class="db-you">${SD ? `You’re <b>${G.esc(sideName(side))}</b>.` : `You’re arguing <b>${side === "for" ? "FOR" : "AGAINST"}</b> the motion.`}${R.swap ? " Make it convincing." : ""}</p>` : ""}</div>
+        <details class="db-ideas"><summary>Stuck? Starter ideas for both sides</summary><div class="db-cols"><div><b>${G.esc(SD ? cap(SD[0]) : "For")}</b><ul>${M.for.map(x => `<li>${G.esc(x)}</li>`).join("")}</ul></div><div><b>${G.esc(SD ? cap(SD[1]) : "Against")}</b><ul>${M.against.map(x => `<li>${G.esc(x)}</li>`).join("")}</ul></div></div></details>
+        ${(R.witnesses || []).length ? `<div class="db-wit">${R.witnesses.map(w => `<section class="panel"><span class="eyebrow">${G.esc(w.role)}</span><h4>${G.esc(w.name)}</h4><p>${G.esc(w.about)}</p>${(w.ask || []).length ? `<b>Questions to try</b><ul>${w.ask.map(q => `<li>${G.esc(q)}</li>`).join("")}</ul>` : ""}${teacher && w.play ? `<p class="db-play"><span class="eyebrow">How to play them · only you see this</span>${G.esc(w.play)}</p>` : ""}</section>`).join("")}</div>` : ""}
         ${teacher && M.curve ? `<div class="panel tnotes" style="display:grid;gap:6px"><span class="eyebrow">Curveball · only you see this</span><p style="margin:0">${G.esc(M.curve)}</p>${(R.notes || []).length ? `<ul>${R.notes.map(n => `<li>${G.esc(n)}</li>`).join("")}</ul>` : ""}</div>` : ""}`;
       stage.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { dSet(k + ".side." + pick, b.dataset.s); paint(); });
       const coin = stage.querySelector("[data-coin]"); if (coin) coin.onclick = () => { dSet(k + ".side." + pick, Math.random() < .5 ? "for" : "against"); paint(); };
     };
     stage.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { pick = +b.dataset.m; dSet(k + ".m", pick); paint(); });
     paint(); wireTimer(stage);
-    recBox(stage.querySelector(".db-rec"), "Closing statement: " + R.motions[pick].m, k);
+    recBox(stage.querySelector(".db-rec"), "Closing statement: " + MS[pick].m, k);
   }
   function drawLight() {
     const Lt = DB.lightning; let cur = dGet("lightCur", 0);
