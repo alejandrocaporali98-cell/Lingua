@@ -27,6 +27,9 @@ window.LINGUA = {
       { id: "11", archivo: "clases/leccion-11.html", titulo: "Team Boss: Season 2", tema: "Round 2 in Japan: team rules with have to and must, upgrades, tyres and the championship.", nivel: "A2", min: 60, icono: "flag", color: "#be123c", estado: "lista", secs: 7 },
       { id: "12", archivo: "clases/leccion-12.html", titulo: "Boss Fight", tema: "Create your own video game: the hero, the powers, the world and the final boss. Then launch it.", nivel: "A2", min: 60, icono: "pad", color: "#1d4ed8", estado: "lista", secs: 7 }
     ]},
+    { titulo: "Module 4 · Say it like a native", owner: "Emiliano", lecciones: [
+      { id: "13", archivo: "clases/leccion-13.html", titulo: "Speed Up, Slow Down", tema: "Twelve phrasal verbs from race day, each with its own animation.", nivel: "A2", min: 60, icono: "flag", color: "#c8102e", estado: "lista", secs: 7 }
+    ]},
     // ── Ada (in lesson order; new lessons go at the end of the last module) ──
     { titulo: "Module 1 · Getting started", owner: "Ada", lecciones: [
       {"id": "101", "archivo": "clases/leccion-101.html", "titulo": "Talking About Music", "tema": "Talking about music is one of the easiest ways to get fluent — you already have opinions.", "nivel": "B1", "min": 60, "icono": "music", "color": "#2346d0", "estado": "lista", "secs": 7},

@@ -13,6 +13,8 @@ window.CLASE = {
  ],
  "mystery": {
   "title": "The Lost Master Tapes",
+  "kind": "A detective game",
+  "culprit": "thief",
   "file": [
    [
     "When",

@@ -9,7 +9,9 @@
   const ST = C.studio || null;
   // A mystery lesson (C.mystery): a whodunit with suspects, evidence, a timeline, deductions and an accusation
   const MY = C.mystery || null;
-  const ALL = MY ? MY.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : ST ? ST.stages.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : DB ? [
+  // A phrasal verb lesson (C.phrasal): animated scenes that show each verb, then games to use them
+  const PV = C.phrasal || null;
+  const ALL = MY ? MY.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : PV ? PV.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : ST ? ST.stages.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : DB ? [
     ...(DB.hot && DB.hot.length ? [{ id: "hot", t: "Hot takes", min: 10 }] : []),
     ...(DB.kit && DB.kit.length ? [{ id: "kit", t: "Debate toolkit", min: 8 }] : []),
     ...DB.rounds.map((r, i) => ({ id: "r" + (i + 1), t: r.t, min: r.min || 20 })),
@@ -151,6 +153,7 @@
     quiz = null; clearInterval(tick);
     const id = SECS[st.sec].id;
     if (MY) { ({ case: drawCase, suspects: drawSuspects, evidence: drawEvidence, timeline: drawTimeline, deduce: drawDeduce, accuse: drawAccuse })[id](MY.sections.find(x => x.id === id)); wirePager(); return; }
+    if (PV) { ({ intro: pvIntro, watch: pvWatch, guess: pvGuess, pairs: pvPairs, story: pvStory, act: pvAct, talk: pvTalk })[id](PV.sections.find(x => x.id === id)); wirePager(); return; }
     if (ST) { drawStage(ST.stages.find(x => x.id === id)); wirePager(); return; }
     if (DB) { ({ hot: drawHot, kit: drawKit, light: drawLight, verdict: drawVerdict })[id] ? ({ hot: drawHot, kit: drawKit, light: drawLight, verdict: drawVerdict })[id]() : drawRound(+id.slice(1) - 1); wirePager(); return; }
     ({ warmup: drawWarmup, flash: drawFlash, read: drawRead, grammar: drawGrammar, frases: drawFrases, gaps: drawGaps, errors: drawErrors, translate: drawTranslate, rp: drawRP, talk: drawTalk, final: drawFinal })[SECS[st.sec].id]();
@@ -180,11 +183,12 @@
     };
     if (ST) ST.stages.forEach(x => { desc[x.id] = () => x.blurb || ""; });
     if (MY) MY.sections.forEach(x => { desc[x.id] = () => x.blurb || ""; });
+    if (PV) PV.sections.forEach(x => { desc[x.id] = () => x.blurb || ""; });
     if (DB) DB.rounds.forEach((r, i) => { desc["r" + (i + 1)] = () => r.blurb || (r.motions.length > 1 ? r.motions.length + " motions to choose from · " + r.kind : r.motions[0].m); });
     const ico = { words: '<path d="M4 6h16M4 12h10M4 18h13"/>', read: '<path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/>', gram: '<path d="M12 5v14M5 12h14"/>',
       rp: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11h5M16 15h4"/>', talk: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', quiz: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/>', game: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/>' };
     const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
-    const inc = MY ? [["game", "A murder mystery game"], ["talk", MY.suspects.length + " suspects to interrogate"], ["read", MY.evidence.length + " pieces of evidence"], ["quiz", "Deductions: must have, can’t have, might have"]] : ST ? [["game", (ST.name || "A film production game") + " · $" + ST.budget + "M budget"], ["talk", ST.stages.reduce((a, x) => a + (x.talk || []).length, 0) + " speaking tasks with timers"],
+    const inc = PV ? [["game", (C.flash || []).length + " phrasal verbs, each with its own animation"], ["quiz", "What’s happening? Guess the verb from the animation"], ["read", "A race-day story to complete"], ["talk", "Act it out, Simon says and questions about you"]] : MY ? [["game", MY.kind || "A murder mystery game"], ["talk", MY.suspects.length + " suspects to interrogate"], ["read", MY.evidence.length + " pieces of evidence"], ["quiz", "Deductions: must have, can’t have, might have"]] : ST ? [["game", (ST.name || "A film production game") + " · $" + ST.budget + "M budget"], ["talk", ST.stages.reduce((a, x) => a + (x.talk || []).length, 0) + " speaking tasks with timers"],
       ["rp", (ST.cardsText || "Hire writers, cast, crew and cameras") + " · " + ST.stages.reduce((a, x) => a + (x.slots || []).reduce((b, sl) => b + sl.options.length, 0), 0) + " cards"], ["quiz", "No quizzes: decisions and speaking"]] : DB ? [["talk", DB.rounds.length + " timed debates"], ["rp", (DB.rounds.reduce((a, r) => a + r.motions.length, 0) + (DB.lightning || []).length) + " motions to argue"],
       ["read", "Debate toolkit · " + DB.kit.reduce((a, g) => a + g.p.length, 0) + " phrases"], ["quiz", "No quizzes: 100% speaking"]] : [["words", fl.length + " words with audio"], C.read && C.read.text ? ["read", "1 reading with " + (C.read.questions || []).length + " questions"] : null,
       C.grammar ? ["gram", "Grammar: " + C.grammar.title] : null, C.roleplay ? ["rp", "Role-play: " + C.roleplay.title] : null,
@@ -207,6 +211,7 @@
             <ol class="ov-list">${SECS.map((s, i) => `<li><button type="button" data-ov="${i}"><span class="ov-chk ${st.done.has(i) ? "on" : ""}" aria-hidden="true"></span><span class="ov-t"><b>${E(s.t)}</b><small>${E((desc[s.id] || (() => ""))())}</small></span><span class="ov-m ${minOf(s) === "Homework" ? "hw" : ""}">${minOf(s)}</span></button></li>`).join("")}</ol></section>
           ${gr ? `<section class="ov-gr"><h2>Grammar of the lesson</h2><p class="ov-gt">${E(gr.title)}</p>${ex[0] ? `<p class="ov-big">${bold(ex[0])}</p>` : ""}
             <ul>${ex.slice(1, 3).map(x => `<li>${bold(x)}</li>`).join("")}${gr.wrong && gr.right ? `<li class="ov-watch">Watch out: ${bold(gr.wrong)} → ${bold(gr.right)}</li>` : ""}</ul></section>` : ""}
+          ${PV && PV.how ? `<section><h2>How this lesson works</h2><ul class="ov-q">${PV.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
           ${MY && MY.how ? `<section><h2>How the game works</h2><ul class="ov-q">${MY.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
           ${ST && ST.how ? `<section><h2>How the game works</h2><ul class="ov-q">${ST.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
           ${DB ? `<section><h2>${E(DB.motionsTitle || "Tonight’s motions")}</h2><ul class="ov-q">${DB.rounds.flatMap(r => r.motions.map(m => `<li>${E(m.m)}</li>`)).join("")}</ul></section>` : ""}
@@ -848,6 +853,145 @@
   }
 
   // ── Mystery lesson ──
+  // ── Phrasal verbs ──
+  const pvKey = "phrasal." + C.id, VB = C.flash || [];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pvState = () => Object.assign({ cur: 0, seen: [], order: null, gi: 0, guess: {}, pairs: [], story: {}, checked: false }, G.store.get(pvKey, {}) || {});
+  const pvSave = v => G.store.set(pvKey, v);
+  const pvAnim = (v, label) => window.LINGUA_ANIM ? window.LINGUA_ANIM.svg(v.anim, label) : "";
+  const pvWord = (en, tag) => { const i = en.lastIndexOf(" "); return `<span class="pv-v">${G.esc(en.slice(0, i))}</span> <b class="pv-p pv-${G.esc(tag || "")}">${G.esc(en.slice(i + 1))}</b>`; };
+  const pvPanel = x => (x.talk || []).length ? `<div class="panel gl-talk"><span class="eyebrow">${G.esc(x.task || "Talk about it")}</span><ol>${x.talk.map(q => `<li>${G.esc(q)}</li>`).join("")}</ol>${x.timer ? timer(x.timer) : ""}
+      ${isTeacher() && (x.push || []).length ? `<div class="tnotes" style="display:grid;gap:6px"><span class="eyebrow">For the teacher · only you see this</span><ul>${x.push.map(n => `<li>${G.esc(n)}</li>`).join("")}</ul></div>` : ""}</div>` : "";
+  const replayIn = el => { if (!el) return; const h = el.innerHTML; el.innerHTML = ""; void el.offsetWidth; el.innerHTML = h; };
+  function pvIntro(x) {
+    const P = PV.particles || [];
+    stage.innerHTML = head(x.t, x.intro) + `
+      <div class="panel pv-eq-wrap"><span class="eyebrow">The secret</span>
+        <div class="pv-eq"><span class="pv-chip">get</span><span class="pv-op">+</span><span class="pv-chip pv-p">in</span><span class="pv-op">=</span><span class="pv-chip pv-new">a new verb</span></div>
+        <p>${G.esc(PV.secret || "")}</p></div>
+      <div class="pv-parts">${P.map(q => `<section class="panel pv-part"><span class="pv-arrow" aria-hidden="true">${G.esc(q.arrow)}</span><h3>${G.esc(q.p)}</h3><p>${G.esc(q.mean)}</p><div class="pv-tags">${q.ex.map(e => `<span>${G.esc(e)}</span>`).join("")}</div></section>`).join("")}</div>
+      ${pvPanel(x)}` + pager();
+    wireTimer(stage);
+  }
+  function pvWatch(x) {
+    const v = pvState(), i = Math.min(v.cur, VB.length - 1), w = VB[i], teacher = isTeacher();
+    if (!v.seen.includes(i)) { v.seen.push(i); pvSave(v); }
+    stage.innerHTML = head(x.t, x.intro) + `
+      <div class="pv-watch">
+        <div class="pv-stage" id="pvA">${pvAnim(w, w.en)}</div>
+        <div class="panel pv-card">
+          <span class="eyebrow">Phrasal verb ${i + 1} of ${VB.length}</span>
+          <h3 class="pv-big">${pvWord(w.en, w.tag)}</h3>
+          <p class="pv-def">${G.esc(w.def)}</p>
+          <p class="pv-ex">“${G.esc(w.ex)}” ${G.sayBtn ? G.sayBtn(w.ex) : ""}</p>
+          ${w.act ? `<p class="pv-do"><span class="eyebrow">Do it</span>${G.esc(w.act)}</p>` : ""}
+          ${w.q ? `<p class="pv-do"><span class="eyebrow">Your turn</span>${G.esc(w.q)}</p>` : ""}
+          ${teacher && w.note ? `<p class="pv-do tn"><span class="eyebrow">For the teacher</span>${G.esc(w.note)}</p>` : ""}
+          <div class="db-row"><button type="button" class="btn sm" id="pvAgain">Play again</button><span style="flex:1"></span><button type="button" class="btn sm" id="pvPrev" ${i ? "" : "disabled"}>←</button><button type="button" class="btn primary sm" id="pvNext">${i < VB.length - 1 ? "Next verb →" : "Back to the first"}</button></div>
+        </div>
+      </div>
+      <div class="pv-dots" role="group" aria-label="All the phrasal verbs">${VB.map((b, k) => `<button type="button" data-v="${k}" class="${k === i ? "on" : ""} ${v.seen.includes(k) ? "seen" : ""}" aria-pressed="${k === i}">${G.esc(b.en)}</button>`).join("")}</div>
+      ${pvPanel(x)}` + pager();
+    const go = k => { const z = pvState(); z.cur = (k + VB.length) % VB.length; pvSave(z); const y = window.scrollY; pvWatch(x); wirePager(); window.scrollTo(0, y); G.sfx && G.sfx("pop"); };
+    stage.querySelector("#pvAgain").onclick = () => replayIn(stage.querySelector("#pvA"));
+    stage.querySelector("#pvA").onclick = () => replayIn(stage.querySelector("#pvA"));
+    stage.querySelector("#pvPrev").onclick = () => go(i - 1);
+    stage.querySelector("#pvNext").onclick = () => go(i + 1);
+    stage.querySelectorAll("[data-v]").forEach(b => b.onclick = () => go(+b.dataset.v));
+    if (v.seen.length >= VB.length && G.game) G.game.award(10, { once: "pvseen." + C.id, label: "You watched all " + VB.length });
+    wireTimer(stage);
+  }
+  function pvGuess(x) {
+    const v = pvState();
+    if (!v.order || v.order.length !== VB.length) { v.order = shuffle(VB.map((_, k) => k)); v.gi = 0; v.guess = {}; pvSave(v); }
+    const done = Object.keys(v.guess).length, right = Object.entries(v.guess).filter(([k, a]) => +a === +k).length;
+    if (v.gi >= VB.length) {
+      stage.innerHTML = head(x.t, x.intro) + `<div class="panel pv-score"><span class="eyebrow">Your score</span><b>${right} / ${VB.length}</b><p>${right === VB.length ? "Perfect! You know them all." : right >= VB.length - 3 ? "Great job. Watch the ones you missed again." : "Go back to Watch and learn, then try again."}</p>
+        <ul class="pv-miss">${VB.map((w, k) => +v.guess[k] === k ? "" : `<li>${pvWord(w.en, w.tag)}</li>`).join("")}</ul>
+        <div class="db-row" style="justify-content:center"><button type="button" class="btn primary sm" id="pvRe">Play again</button></div></div>${pvPanel(x)}` + pager();
+      stage.querySelector("#pvRe").onclick = () => { const z = pvState(); z.order = null; pvSave(z); pvGuess(x); wirePager(); };
+      if (right >= VB.length - 2 && G.game) G.game.award(30, { once: "pvguess." + C.id, label: "What’s happening? " + right + " / " + VB.length });
+      wireTimer(stage); return;
+    }
+    const k = v.order[v.gi], w = VB[k], ans = v.guess[k];
+    let opts = v["o" + k];
+    if (!opts) { const others = shuffle(VB.map((_, j) => j).filter(j => j !== k)).slice(0, 2); opts = shuffle([k, ...others]); v["o" + k] = opts; pvSave(v); }
+    stage.innerHTML = head(x.t, x.intro) + `
+      <div class="pv-watch">
+        <div class="pv-stage" id="pvA">${pvAnim(w, "What’s happening?")}</div>
+        <div class="panel pv-card"><span class="eyebrow">Animation ${v.gi + 1} of ${VB.length} · ${right} right so far</span>
+          <h3 class="pv-q">What’s happening?</h3>
+          <div class="pv-opts">${opts.map(j => `<button type="button" data-g="${j}" class="${ans == null ? "" : j === k ? "ok" : +ans === j ? "no" : ""}" ${ans != null ? "disabled" : ""}>${pvWord(VB[j].en, VB[j].tag)}</button>`).join("")}</div>
+          ${ans != null ? `<p class="pv-fb ${+ans === k ? "ok" : "no"}">${+ans === k ? "Yes!" : "Not quite."} ${G.esc(w.ex)}</p>` : `<p class="muted" style="margin:0">Tap the animation to watch it again.</p>`}
+          <div class="db-row"><button type="button" class="btn sm" id="pvAgain">Play again</button><span style="flex:1"></span><button type="button" class="btn primary sm" id="pvGo" ${ans == null ? "disabled" : ""}>${v.gi < VB.length - 1 ? "Next →" : "See my score"}</button></div>
+        </div>
+      </div>${pvPanel(x)}` + pager();
+    stage.querySelector("#pvAgain").onclick = () => replayIn(stage.querySelector("#pvA"));
+    stage.querySelector("#pvA").onclick = () => replayIn(stage.querySelector("#pvA"));
+    stage.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { const z = pvState(); z.guess[k] = +b.dataset.g; pvSave(z); G.sfx && G.sfx(+b.dataset.g === k ? "win" : "pop"); const y = window.scrollY; pvGuess(x); wirePager(); window.scrollTo(0, y); });
+    stage.querySelector("#pvGo").onclick = () => { const z = pvState(); z.gi++; pvSave(z); pvGuess(x); wirePager(); };
+    wireTimer(stage);
+  }
+  function pvPairs(x) {
+    const v = pvState(), PR = PV.pairs || [];
+    if (!v.right || v.right.length !== PR.length) { v.right = shuffle(PR.map((_, k) => k)); pvSave(v); }
+    const byEn = en => VB.find(b => b.en === en) || { en, tag: "", anim: "" };
+    const done = new Set(v.pairs);
+    stage.innerHTML = head(x.t, x.intro) + `
+      <div class="pv-pairs"><div class="pv-col">${PR.map((p, k) => `<button type="button" data-l="${k}" class="${done.has(k) ? "ok" : ""}" ${done.has(k) ? "disabled" : ""}>${pvWord(p[0], byEn(p[0]).tag)}</button>`).join("")}</div>
+        <span class="pv-vs" aria-hidden="true">↔</span>
+        <div class="pv-col">${v.right.map(k => `<button type="button" data-r="${k}" class="${done.has(k) ? "ok" : ""}" ${done.has(k) ? "disabled" : ""}>${pvWord(PR[k][1], byEn(PR[k][1]).tag)}</button>`).join("")}</div></div>
+      <p class="muted" id="pvPm">${done.size === PR.length ? "All matched!" : "Tap a verb on the left, then its opposite on the right."}</p>
+      <div class="pv-matched">${[...done].map(k => `<div class="panel pv-mp"><div>${pvAnim(byEn(PR[k][0]), PR[k][0])}<b>${G.esc(PR[k][0])}</b></div><div>${pvAnim(byEn(PR[k][1]), PR[k][1])}<b>${G.esc(PR[k][1])}</b></div></div>`).join("")}</div>
+      ${pvPanel(x)}` + pager();
+    let L = null;
+    stage.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { stage.querySelectorAll("[data-l]").forEach(z => z.classList.toggle("sel", z === b)); L = +b.dataset.l; });
+    stage.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+      if (L == null) { stage.querySelector("#pvPm").textContent = "First tap a verb on the left."; return; }
+      if (+b.dataset.r === L) { const z = pvState(); if (!z.pairs.includes(L)) z.pairs.push(L); pvSave(z); G.sfx && G.sfx("win"); if (z.pairs.length === PR.length && G.game) G.game.award(15, { once: "pvpairs." + C.id, label: "All the opposites" }); const y = window.scrollY; pvPairs(x); wirePager(); window.scrollTo(0, y); }
+      else { b.classList.add("no"); G.sfx && G.sfx("pop"); setTimeout(() => b.classList.remove("no"), 600); }
+    });
+    wireTimer(stage);
+  }
+  function pvStory(x) {
+    const v = pvState(), SY = PV.story, gaps = SY.parts.filter(q => typeof q !== "string");
+    let gi = -1;
+    const body = SY.parts.map(q => { if (typeof q === "string") return G.esc(q).replace(/\n/g, "</p><p>"); gi++; const a = v.story[gi], c = v.checked ? (a === q.a ? "ok" : "no") : "";
+      return `<select data-gap="${gi}" class="pv-sel ${c}" aria-label="Gap ${gi + 1}"><option value="">…</option>${q.o.map(o => `<option ${a === o ? "selected" : ""}>${G.esc(o)}</option>`).join("")}</select>${v.checked && a !== q.a ? ` <span class="pv-fix">${G.esc(q.a)}</span>` : ""}`; }).join("");
+    const right = gaps.filter((q, k) => v.story[k] === q.a).length;
+    stage.innerHTML = head(x.t, x.intro) + `
+      <article class="panel pv-story"><span class="eyebrow">${G.esc(SY.title)}</span><p>${body}</p></article>
+      <div class="db-row"><span class="muted" id="pvSs">${v.checked ? `${right} of ${gaps.length} right` : `${Object.values(v.story).filter(Boolean).length} of ${gaps.length} done`}</span><span style="flex:1"></span>${v.checked ? `<button type="button" class="btn sm" id="pvSr">Try again</button>` : ""}<button type="button" class="btn primary sm" id="pvSc">Check</button></div>
+      ${pvPanel(x)}` + pager();
+    stage.querySelectorAll("[data-gap]").forEach(sel => sel.onchange = () => { const z = pvState(); z.story[sel.dataset.gap] = sel.value; z.checked = false; pvSave(z); sel.className = "pv-sel"; stage.querySelector("#pvSs").textContent = `${Object.values(z.story).filter(Boolean).length} of ${gaps.length} done`; });
+    stage.querySelector("#pvSc").onclick = () => { const z = pvState(); z.checked = true; pvSave(z); const r = gaps.filter((q, k) => z.story[k] === q.a).length; G.sfx && G.sfx(r === gaps.length ? "win" : "pop"); if (r >= gaps.length - 2 && G.game) G.game.award(20, { once: "pvstory." + C.id, label: "Race-day story" }); const y = window.scrollY; pvStory(x); wirePager(); window.scrollTo(0, y); };
+    const re = stage.querySelector("#pvSr"); if (re) re.onclick = () => { const z = pvState(); z.story = {}; z.checked = false; pvSave(z); pvStory(x); wirePager(); };
+    wireTimer(stage);
+  }
+  function pvAct(x) {
+    const teacher = isTeacher(), SM = PV.simon || [];
+    stage.innerHTML = head(x.t, x.intro) + `
+      <div class="pv-act">
+        <div class="panel pv-deck"><span class="eyebrow">Act it out</span><div class="pv-cardbig" id="pvC"><span class="muted">Draw a card. Act it out without words, and your teacher guesses!</span></div>
+          <div class="db-row" style="justify-content:center"><button type="button" class="btn primary sm" id="pvDraw">Draw a card</button><button type="button" class="btn sm" id="pvHide" hidden>Hide it</button></div></div>
+        <div class="panel pv-simon"><span class="eyebrow">Simon says</span><p class="muted" style="margin:0">Only do it if you hear “Simon says”! Your teacher gives the orders. Then you give the orders.</p>
+          <ol>${SM.map(c => `<li>${c.startsWith("Simon says") ? `<b>Simon says:</b> ${G.esc(c.replace(/^Simon says:?\s*/, ""))}` : `<span class="pv-trap">${G.esc(c)}</span>`}</li>`).join("")}</ol>
+          ${teacher ? `<p class="pv-do tn"><span class="eyebrow">For the teacher</span>Mix them fast. The orders without “Simon says” are traps: if he does it, he loses a point.</p>` : ""}</div>
+      </div>${pvPanel(x)}` + pager();
+    const deck = shuffle(VB.map((_, k) => k)); let n = 0;
+    stage.querySelector("#pvDraw").onclick = () => { const w = VB[deck[n++ % deck.length]]; stage.querySelector("#pvC").innerHTML = `<b class="pv-big">${pvWord(w.en, w.tag)}</b><small>${G.esc(w.act || "Act it out!")}</small>`; stage.querySelector("#pvHide").hidden = false; G.sfx && G.sfx("pop"); };
+    stage.querySelector("#pvHide").onclick = () => { stage.querySelector("#pvC").innerHTML = `<span class="muted">Card hidden. Your teacher guesses!</span>`; stage.querySelector("#pvHide").hidden = true; };
+    wireTimer(stage);
+  }
+  function pvTalk(x) {
+    stage.innerHTML = head(x.t, x.intro) + `${pvPanel(x)}
+      <div class="panel" style="display:grid;gap:10px"><span class="eyebrow">Record your answers</span><p class="muted" style="margin:0;font-size:.92em">Answer two questions at home, with two phrasal verbs in each answer. Your teacher will listen.</p><div class="db-rec"></div></div>
+      ${C.plan && C.plan.homework ? `<div class="panel" style="display:grid;gap:6px"><span class="eyebrow">Homework</span><p style="margin:0">${G.esc(C.plan.homework)}</p></div>` : ""}
+      <div class="db-row" style="justify-content:flex-end"><button type="button" class="btn primary" id="pvDone">${st.done.has(st.sec) ? "Class complete ✓" : "Finish the class"}</button></div>` + pager();
+    recBox(stage.querySelector(".db-rec"), "Phrasal verbs: " + (x.talk || []).slice(0, 2).join(" / "), "pvtalk");
+    stage.querySelector("#pvDone").onclick = () => { passLesson("Phrasal verbs complete"); stage.querySelector("#pvDone").textContent = "Class complete ✓"; };
+    wireTimer(stage);
+  }
   const mKey = "mystery." + C.id;
   const mState = () => Object.assign({ notes: {}, sus: {}, open: [], order: null, drill: {}, acc: {}, told: false }, G.store.get(mKey, {}) || {});
   const mSave = v => G.store.set(mKey, v);
@@ -924,7 +1068,7 @@
   }
   function drawAccuse(x) {
     const v = mState(), A = MY.answer, sel = (k, list) => `<label><span class="eyebrow">${k === "who" ? "Who did it?" : k === "why" ? "Why?" : "How?"}</span><select data-a="${k}"><option value="">Choose…</option>${list.map((o, i) => `<option value="${i}" ${v.acc[k] === i ? "selected" : ""}>${G.esc(o)}</option>`).join("")}</select></label>`;
-    const res = v.told ? (() => { const ok = ["who", "why", "how"].filter(k => v.acc[k] === A[k]).length; return `<div class="my-verd ${ok === 3 ? "win" : ""}"><span class="eyebrow">The truth</span><b>${ok === 3 ? "Case closed. You got it." : ok ? `${ok} of 3 right. Close, but the killer is still smiling.` : "Wrong suspect. The killer gets away… this time."}</b>
+    const res = v.told ? (() => { const ok = ["who", "why", "how"].filter(k => v.acc[k] === A[k]).length; return `<div class="my-verd ${ok === 3 ? "win" : ""}"><span class="eyebrow">The truth</span><b>${ok === 3 ? "Case closed. You got it." : ok ? `${ok} of 3 right. Close, but the ${G.esc(MY.culprit || "killer")} is still smiling.` : `Wrong suspect. The ${G.esc(MY.culprit || "killer")} gets away… this time.`}</b>
       <ul>${["who", "why", "how"].map(k => `<li class="${v.acc[k] === A[k] ? "ok" : "no"}">${k === "who" ? "Who" : k === "why" ? "Why" : "How"}: ${G.esc(MY.options[k][A[k]])}</li>`).join("")}</ul>
       ${MY.solution.map(p => `<p>${G.esc(p)}</p>`).join("")}</div>`; })() : "";
     stage.innerHTML = head(x.t, x.intro) + `<div class="panel my-acc">${sel("who", MY.options.who)}${sel("why", MY.options.why)}${sel("how", MY.options.how)}</div>

@@ -114,7 +114,10 @@
       learned: "have to / must" },
     "12": { name: "Boss Mode", kind: "Video game hypercar", shape: "hyper", body: "#111827", accent: "#22d3ee", num: "12",
       hp: 1500, top: 420, zero: 2.0, about: "It's the fastest car in the game. It can jump over the final boss, but it can't stop!",
-      learned: "can / can't, comparatives and superlatives" }
+      learned: "can / can't, comparatives and superlatives" },
+    "13": { name: "Wake-Up Call", kind: "Rally car", shape: "rally", body: "#f5f5f4", accent: "#c8102e", num: "13",
+      hp: 600, top: 230, zero: 3.4, about: "Get in, put on your seatbelt and speed up! Slow down in the corners, and never give up.",
+      learned: "phrasal verbs" }
   };
   const MAX = { hp: 1000, top: 350 };
 
