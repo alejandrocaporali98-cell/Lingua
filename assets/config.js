@@ -116,7 +116,8 @@ window.LINGUA = {
       {"id": "314", "archivo": "clases/leccion-314.html", "titulo": "Live and Loud", "tema": "A great gig is never just about the music.", "nivel": "C1", "min": 120, "icono": "music", "color": "#6d28d9", "estado": "lista", "secs": 11},
       {"id": "315", "archivo": "clases/leccion-315.html", "titulo": "Debate Night", "tema": "Two hours, no worksheets. Technology, work, money, music and the way we live: pick a side and defend it.", "nivel": "C1", "min": 120, "icono": "mic", "color": "#0f766e", "estado": "lista", "secs": 7},
       {"id": "316", "archivo": "clases/leccion-316.html", "titulo": "Platinum", "tema": "Three million dollars and a blank tracklist. Choose the sound, the producer, the features and the studio, survive the label and release your album.", "nivel": "C1", "min": 120, "icono": "music", "color": "#0f766e", "estado": "lista", "secs": 9},
-      {"id": "317", "archivo": "clases/leccion-317.html", "titulo": "The Lost Master Tapes", "tema": "Detroit, 1974. The night before a comeback album ships, the master tapes vanish. Five suspects, one vault, and a lot of lies.", "nivel": "C1", "min": 120, "icono": "music", "color": "#78350f", "estado": "lista", "secs": 6}
+      {"id": "317", "archivo": "clases/leccion-317.html", "titulo": "The Lost Master Tapes", "tema": "Detroit, 1974. The night before a comeback album ships, the master tapes vanish. Five suspects, one vault, and a lot of lies.", "nivel": "C1", "min": 120, "icono": "music", "color": "#78350f", "estado": "lista", "secs": 6},
+      {"id": "318", "archivo": "clases/leccion-318.html", "titulo": "Versus", "tema": "Song vs song, album vs album, artist vs artist: R&B, soul, rock, hip hop and pop. You both pick a side and defend it.", "nivel": "C1", "min": 120, "icono": "music", "color": "#0e7490", "estado": "lista", "secs": 6}
     ]}
   ],
 
