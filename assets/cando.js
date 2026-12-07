@@ -14,6 +14,7 @@ window.LINGUA_CANDO = {
   "11": ["Hablar de reglas y obligaciones: lo que tiene que hacer, lo que no debe hacer y lo que no es necesario.", "Talk about rules: what he has to do, what he mustn’t do and what he doesn’t have to do."],
   "12": ["Hablar de habilidades (can / can’t) y comparar con comparativos y superlativos.", "Talk about abilities (can / can’t) and compare things with comparatives and superlatives."],
   "13": ["Entender y usar 12 phrasal verbs del día a día (wake up, put on, get in, speed up…) en oraciones completas.", "Understand and use 12 everyday phrasal verbs (wake up, put on, get in, speed up…) in full sentences."],
+  "14": ["Dar su opinión, comparar y decir si está de acuerdo o no, explicando por qué.", "Give his opinion, compare, and agree or disagree, explaining why."],
   "101": ["Hablar de la música que le gusta y recomendarla.", "Talk about the music she loves and recommend it."],
   "102": ["Contar de qué trata una serie y recomendarla.", "Explain what a series is about and recommend it."],
   "103": ["Usar los tiempos verbales más comunes juntos y sin confundirlos.", "Use the most common tenses together without mixing them up."],

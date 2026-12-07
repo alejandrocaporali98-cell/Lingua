@@ -859,7 +859,7 @@
 
   // ── Mystery lesson ──
   // ── Versus ──
-  const vsKey = "versus." + C.id;
+  const vsKey = "versus." + C.id, VT = (VS && VS.text) || {};
   const vsState = () => Object.assign({ at: {}, p: {}, own: {} }, G.store.get(vsKey, {}) || {});
   const vsSave = v => G.store.set(vsKey, v);
   const vsPanel = x => (x.talk || []).length ? `<div class="panel gl-talk"><span class="eyebrow">${G.esc(x.task || "Talk about it")}</span><ol>${x.talk.map(q => `<li>${G.esc(q)}</li>`).join("")}</ol>${x.timer ? timer(x.timer) : ""}
@@ -882,7 +882,7 @@
       <div class="vs-card">${side(0)}<span class="vs-x" aria-hidden="true">VS</span>${side(1)}</div>
       <div class="panel vs-panel">
         ${pickRow("me", vsPoss() + " pick")}${pickRow("t", "Teacher’s pick")}
-        ${both ? `<p class="vs-res ${agree ? "ag" : "sp"}">${agree ? `You agree: <b>${G.esc(M.s[P.me].n)}</b>. Now go deeper: is it close, or not even close?` : `Split decision! Each of you makes your case, then debate it.`}</p>${timer(agree ? [["Your case", 60], ["Teacher", 45]] : [["Your case", 75], ["Teacher’s case", 60], ["Debate", 120]])}` : `<p class="muted" style="margin:0">Both of you choose. No “both”, no “it depends”.</p>`}
+        ${both ? `<p class="vs-res ${agree ? "ag" : "sp"}">${agree ? `${G.esc(VT.agree || "You agree:")} <b>${G.esc(M.s[P.me].n)}</b>. ${G.esc(VT.agree2 || "Now go deeper: is it close, or not even close?")}` : G.esc(VT.split || "Split decision! Each of you makes your case, then debate it.")}</p>${timer(agree ? ((VS.timers || {}).agree || [["Your case", 60], ["Teacher", 45]]) : ((VS.timers || {}).split || [["Your case", 75], ["Teacher’s case", 60], ["Debate", 120]]))}` : `<p class="muted" style="margin:0">${G.esc(VT.choose || "Both of you choose. No “both”, no “it depends”.")}</p>`}
         ${M.ask ? `<p class="vs-ask"><span class="eyebrow">Push it further</span>${G.esc(M.ask)}</p>` : ""}
         ${teacher && M.note ? `<p class="pv-do tn"><span class="eyebrow">For the teacher</span>${G.esc(M.note)}</p>` : ""}
         <div class="db-row"><button type="button" class="btn sm" id="vsPrev" ${i ? "" : "disabled"}>← Previous</button><span style="flex:1"></span><button type="button" class="btn primary sm" id="vsNext">${i < N - 1 ? "Next matchup →" : "Back to the first"}</button></div>

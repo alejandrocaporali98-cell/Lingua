@@ -117,7 +117,10 @@
       learned: "can / can't, comparatives and superlatives" },
     "13": { name: "Wake-Up Call", kind: "Rally car", shape: "rally", body: "#f5f5f4", accent: "#c8102e", num: "13",
       hp: 600, top: 230, zero: 3.4, about: "Get in, put on your seatbelt and speed up! Slow down in the corners, and never give up.",
-      learned: "phrasal verbs" }
+      learned: "phrasal verbs" },
+    "14": { name: "Head to Head", kind: "Drift car", shape: "drift", body: "#0e7490", accent: "#f5c518", num: "14",
+      hp: 550, top: 260, zero: 3.9, about: "It's faster than a Supra and cooler than a Skyline. Do you agree?",
+      learned: "opinions and comparing" }
   };
   const MAX = { hp: 1000, top: 350 };
 
