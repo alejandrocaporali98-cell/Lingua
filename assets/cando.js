@@ -55,5 +55,6 @@ window.LINGUA_CANDO = {
   "315": ["Debatir en inglés sobre temas generales y responder al momento.", "Debate general topics in English and answer back on the spot."],
   "316": ["Tomar decisiones de producción musical en inglés y defenderlas: sonido, productor, colaboraciones y lanzamiento.", "Make and defend music production decisions in English: sound, producer, features and release."],
   "317": ["Interrogar, sacar conclusiones sobre el pasado (must have, can’t have, might have) y reportar lo que otros dijeron.", "Interrogate, draw conclusions about the past and report what other people said."],
-  "318": ["Comparar y evaluar con precisión, defender una opinión y rebatir otra hablando de música a fondo.", "Compare and evaluate precisely, defend an opinion and push back, talking about music in depth."]
+  "318": ["Comparar y evaluar con precisión, defender una opinión y rebatir otra hablando de música a fondo.", "Compare and evaluate precisely, defend an opinion and push back, talking about music in depth."],
+  "401": ["Comparar y evaluar películas con precisión, defender una opinión y rebatir otra.", "Compare and evaluate films precisely, defend an opinion and push back."]
 };

@@ -42,6 +42,14 @@ def test():
         problems += [f"{lid}: {p}" for p in content_problems(c)]
         if f'"id": "{lid}"' not in cfg and f'id: "{lid}"' not in cfg: problems.append(f"{lid}: not listed in assets/config.js")
         if not os.path.exists(os.path.join(ROOT, "clases", f"leccion-{lid}.html")): problems.append(f"{lid}: clases/leccion-{lid}.html is missing")
+        # The lesson file, its page and its entry in the course list must all be the same lesson (catches one lesson overwriting another with the same number)
+        if str(c.get("id")) != lid: problems.append(f"{lid}: the file says it is lesson {c.get('id')}")
+        m = re.search(r'(?:"id": "%s"|id: "%s"),[^\n]*?(?:"titulo": |titulo: )"([^"]+)"' % (lid, lid), cfg)
+        if m and m.group(1) != c.get("titulo"): problems.append(f"{lid}: the course list calls it “{m.group(1)}” but the file is “{c.get('titulo')}”")
+        page = os.path.join(ROOT, "clases", f"leccion-{lid}.html")
+        if os.path.exists(page):
+            ph = open(page, encoding="utf-8").read()
+            if f"lessons/{lid}.js" not in ph: problems.append(f"{lid}: its page doesn't load lessons/{lid}.js")
     check(not problems, f"content of {len(IDS)} lessons is consistent " + " | ".join(problems[:6]))
 
     # No personal name anywhere on the site (pages sign as Lingua); the repo address is the only exception
