@@ -1093,7 +1093,7 @@
     const v = mState(), t = isTeacher(), y = window.scrollY;
     stage.innerHTML = head(x.t, x.intro) + `<div class="db-row"><button type="button" class="btn primary sm" id="evNext" ${v.open.length >= MY.evidence.length ? "disabled" : ""}>Open the next piece of evidence</button><span class="muted">${v.open.length} of ${MY.evidence.length} opened</span></div>
       <div class="my-ev">${MY.evidence.map((e, i) => { const o = v.open.includes(i); return `<article class="my-clue${o ? " open" : ""}"><span class="my-no">${String(i + 1).padStart(2, "0")}</span>
-        <div><h3>${G.esc(e.t)}</h3>${o ? `<p>${G.esc(e.text)}</p><p class="my-ask">${G.esc(e.ask || "What must have happened? What can’t have happened?")}</p>${t && e.means ? `<div class="tnotes"><span class="eyebrow">What it means · only you see this</span><p>${G.esc(e.means)}</p></div>` : ""}`
+        <div><h3>${G.esc(e.t)}</h3>${o ? `<p>${G.esc(e.text)}</p><p class="my-ask">${G.esc(e.ask || MY.evAsk || "What must have happened? What can’t have happened?")}</p>${t && e.means ? `<div class="tnotes"><span class="eyebrow">What it means · only you see this</span><p>${G.esc(e.means)}</p></div>` : ""}`
           : `<button type="button" class="btn sm" data-o="${i}">Open</button>`}</div></article>`; }).join("")}</div>
       ${mTalk(x)}` + pager();
     const open = i => { const w = mState(); if (!w.open.includes(i)) w.open.push(i); mSave(w); G.sfx && G.sfx("pop"); drawEvidence(x); wirePager(); window.scrollTo(0, y); };
@@ -1122,9 +1122,9 @@
     wireTimer(stage);
   }
   function drawDeduce(x) {
-    const v = mState(), OPT = ["must have", "might have", "can’t have"];
-    stage.innerHTML = head(x.t, x.intro) + `<div class="panel" style="display:grid;gap:4px"><span class="eyebrow">The rule</span><p style="margin:0"><b>must have + past participle</b> = I’m sure it happened. <b>can’t have</b> = I’m sure it didn’t. <b>might / could have</b> = it’s possible.</p></div>
-      <ol class="my-dd">${MY.deduce.map((d, i) => { const a = v.drill[i]; return `<li class="${a == null ? "" : a === d.a ? "ok" : "no"}"><p>${G.esc(d.s).replace("___", `<b class="my-gap">${a == null ? "_____" : G.esc(OPT[a])}</b>`)}</p>
+    const v = mState(), OPT = MY.ddOpts || ["must have", "might have", "can’t have"];
+    stage.innerHTML = head(x.t, x.intro) + `<div class="panel" style="display:grid;gap:4px"><span class="eyebrow">The rule</span><p style="margin:0">${MY.ddRule ? G.esc(MY.ddRule) : "<b>must have + past participle</b> = I’m sure it happened. <b>can’t have</b> = I’m sure it didn’t. <b>might / could have</b> = it’s possible."}</p></div>
+      <ol class="my-dd">${MY.deduce.map((d, i) => { const a = v.drill[i]; return `<li class="${a == null ? "" : a === d.a ? "ok" : "no"}"><p>${d.s.includes("___") ? G.esc(d.s).replace("___", `<b class="my-gap">${a == null ? "_____" : G.esc(OPT[a])}</b>`) : G.esc(d.s) + (a == null ? "" : ` <b class="my-gap">${G.esc(OPT[a])}</b>`)}</p>
         <div class="my-opts">${OPT.map((o, k) => `<button type="button" data-d="${i}" data-k="${k}" class="${a === k ? "on" : ""}" ${a != null ? "disabled" : ""}>${o}</button>`).join("")}</div>
         ${a != null ? `<small>${a === d.a ? "Right. " : `It’s “${OPT[d.a]}”. `}${G.esc(d.why)}</small>` : ""}</li>`; }).join("")}</ol>
       <p class="muted" id="ddScore">${Object.keys(v.drill).length ? `${MY.deduce.filter((d, i) => v.drill[i] === d.a).length} of ${MY.deduce.length} right` : ""}</p>

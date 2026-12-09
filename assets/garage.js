@@ -120,7 +120,10 @@
       learned: "phrasal verbs" },
     "14": { name: "Head to Head", kind: "Drift car", shape: "drift", body: "#0e7490", accent: "#f5c518", num: "14",
       hp: 550, top: 260, zero: 3.9, about: "It's faster than a Supra and cooler than a Skyline. Do you agree?",
-      learned: "opinions and comparing" }
+      learned: "opinions and comparing" },
+    "15": { name: "Golden Thief", kind: "Detective's getaway car", shape: "classic", body: "#1c1917", accent: "#d4a017", num: "15",
+      hp: 420, top: 250, zero: 4.6, about: "Where were you at 9:15? This car was in the garage… with a very heavy tyre!",
+      learned: "past simple and was / were" }
   };
   const MAX = { hp: 1000, top: 350 };
 
