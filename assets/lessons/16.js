@@ -93,7 +93,7 @@ window.CLASE = {
       "you"
      ],
      [
-      "Answer back",
+      "Teacher answers back",
       60,
       "teacher"
      ],
@@ -179,7 +179,7 @@ window.CLASE = {
       "you"
      ],
      [
-      "Answer back",
+      "Teacher answers back",
       60,
       "teacher"
      ],
