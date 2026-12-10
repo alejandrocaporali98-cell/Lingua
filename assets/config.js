@@ -30,7 +30,8 @@ window.LINGUA = {
     { titulo: "Module 4 · Say it like a native", owner: "Emiliano", lecciones: [
       { id: "13", archivo: "clases/leccion-13.html", titulo: "Speed Up, Slow Down", tema: "Twelve phrasal verbs from race day, each with its own animation.", nivel: "A2", min: 60, icono: "flag", color: "#c8102e", estado: "lista", secs: 7 },
       { id: "14", archivo: "clases/leccion-14.html", titulo: "Versus", tema: "Cars, F1, games, anime and food head to head. Choose a side and say why.", nivel: "A2", min: 60, icono: "flag", color: "#0e7490", estado: "lista", secs: 6 },
-      { id: "15", archivo: "clases/leccion-15.html", titulo: "Who Stole the Trophy?", tema: "A detective game in Monaco: question four suspects, find the clues and catch the thief.", nivel: "A2", min: 60, icono: "flag", color: "#b45309", estado: "lista", secs: 6 }
+      { id: "15", archivo: "clases/leccion-15.html", titulo: "Who Stole the Trophy?", tema: "A detective game in Monaco: question four suspects, find the clues and catch the thief.", nivel: "A2", min: 60, icono: "flag", color: "#b45309", estado: "lista", secs: 6 },
+      { id: "16", archivo: "clases/leccion-16.html", titulo: "Pit Stop Challenge", tema: "Give your opinion, give reasons, agree and disagree: video games, phones at school, F1 and more.", nivel: "A2", min: 60, icono: "flag", color: "#0f766e", estado: "lista", secs: 7 }
     ]},
     // ── Ada (in lesson order; new lessons go at the end of the last module) ──
     { titulo: "Module 1 · Getting started", owner: "Ada", lecciones: [

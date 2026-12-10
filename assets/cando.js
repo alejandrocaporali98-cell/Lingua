@@ -16,6 +16,7 @@ window.LINGUA_CANDO = {
   "13": ["Entender y usar 12 phrasal verbs del día a día (wake up, put on, get in, speed up…) en oraciones completas.", "Understand and use 12 everyday phrasal verbs (wake up, put on, get in, speed up…) in full sentences."],
   "14": ["Dar su opinión, comparar y decir si está de acuerdo o no, explicando por qué.", "Give his opinion, compare, and agree or disagree, explaining why."],
   "15": ["Hacer y responder preguntas en pasado (Where were you? What were you doing?) y dar razones con because.", "Ask and answer questions about the past and give reasons with because."],
+  "16": ["Dar su opinión con razones y ejemplos, y decir si está de acuerdo o no de forma educada.", "Give his opinion with reasons and examples, and agree or disagree politely."],
   "101": ["Hablar de la música que le gusta y recomendarla.", "Talk about the music she loves and recommend it."],
   "102": ["Contar de qué trata una serie y recomendarla.", "Explain what a series is about and recommend it."],
   "103": ["Usar los tiempos verbales más comunes juntos y sin confundirlos.", "Use the most common tenses together without mixing them up."],

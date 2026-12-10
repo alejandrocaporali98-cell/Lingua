@@ -123,7 +123,10 @@
       learned: "opinions and comparing" },
     "15": { name: "Golden Thief", kind: "Detective's getaway car", shape: "classic", body: "#1c1917", accent: "#d4a017", num: "15",
       hp: 420, top: 250, zero: 4.6, about: "Where were you at 9:15? This car was in the garage… with a very heavy tyre!",
-      learned: "past simple and was / were" }
+      learned: "past simple and was / were" },
+    "16": { name: "Pit Stop Pro", kind: "Race car", shape: "f1", body: "#0f766e", accent: "#f5f5f4", num: "16",
+      hp: 1000, top: 345, zero: 2.6, about: "In my opinion, this is the best car in your garage. Do you agree? Give me two reasons!",
+      learned: "opinions, reasons, agreeing and disagreeing" }
   };
   const MAX = { hp: 1000, top: 350 };
 
