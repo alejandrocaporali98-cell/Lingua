@@ -59,6 +59,7 @@ window.LINGUA_CANDO = {
   "316": ["Tomar decisiones de producción musical en inglés y defenderlas: sonido, productor, colaboraciones y lanzamiento.", "Make and defend music production decisions in English: sound, producer, features and release."],
   "317": ["Interrogar, sacar conclusiones sobre el pasado (must have, can’t have, might have) y reportar lo que otros dijeron.", "Interrogate, draw conclusions about the past and report what other people said."],
   "318": ["Comparar y evaluar con precisión, defender una opinión y rebatir otra hablando de música a fondo.", "Compare and evaluate precisely, defend an opinion and push back, talking about music in depth."],
+  "319": ["Hablar a fondo de producción, composición y colaboraciones, y defender su postura con ejemplos concretos.", "Talk in depth about production, songwriting and collaborations, and defend a position with concrete examples."],
   "401": ["Comparar y evaluar películas con precisión, defender una opinión y rebatir otra.", "Compare and evaluate films precisely, defend an opinion and push back."],
   "402": ["Analizar escenas, actuaciones y oficio cinematográfico, y defender su postura con ejemplos concretos.", "Analyse scenes, performances and film craft, and defend a position with concrete examples."]
 };
