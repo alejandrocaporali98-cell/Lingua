@@ -15,6 +15,17 @@
   const GAUGE = (cls) => `<g transform="translate(272 46)"><path d="M-26 8 A26 26 0 1 1 26 8" class="an-arc"/><g class="an-needle ${cls}"><line x1="0" y1="0" x2="0" y2="-21" class="an-ndl"/></g><circle r="3.5" class="an-dk"/><text y="22" text-anchor="middle" class="an-km">km/h</text></g>`;
   const TROPHY = `<path d="M-12 -34 H12 V-24 A12 12 0 0 1 -12 -24 Z" class="an-gold"/><rect x="-2.5" y="-14" width="5" height="8" class="an-gold"/><rect x="-9" y="-6" width="18" height="6" rx="1.5" class="an-gold"/>
       <path d="M-12 -31 H-17 A5 5 0 0 0 -12 -22 M12 -31 H17 A5 5 0 0 1 12 -22" class="an-handle"/>`;
+  const FUEL = (cls) => `<g transform="translate(272 46)"><path d="M-26 8 A26 26 0 1 1 26 8" class="an-arc"/><text x="-27" y="22" class="an-ef">E</text><text x="21" y="22" class="an-ef">F</text><g class="${cls}"><line x1="0" y1="0" x2="0" y2="-21" class="an-ndl"/></g><circle r="3.5" class="an-dk"/></g>`;
+  const LEFT = (inner) => `<g transform="scale(-1 1)">${inner}</g>`;
+  const SIT = `<line x1="2" y1="118" x2="-20" y2="118" class="an-leg"/><line x1="-20" y1="118" x2="-20" y2="150" class="an-leg"/><rect x="-5" y="86" width="22" height="34" rx="8" class="an-suit"/><circle cx="6" cy="74" r="11" class="an-skin"/><circle cx="2" cy="72" r="1.6" class="an-eye"/>`;
+  const CHAIR = `<rect x="-14" y="120" width="40" height="6" rx="2" class="an-wood"/><rect x="20" y="84" width="6" height="42" rx="2" class="an-wood"/><line x1="-10" y1="126" x2="-10" y2="150" class="an-chl"/><line x1="22" y1="126" x2="22" y2="150" class="an-chl"/>`;
+  const BUS = `<rect x="0" y="78" width="170" height="60" rx="10" class="an-bus"/>${[12, 44, 76, 108].map(x => `<rect x="${x}" y="88" width="26" height="22" rx="3" class="an-win"/>`).join("")}
+      <rect x="140" y="88" width="22" height="46" rx="2" class="an-door2"/><rect x="164" y="118" width="6" height="8" rx="1" class="an-gold"/>
+      <circle cx="36" cy="140" r="12" class="an-tyre"/><circle cx="36" cy="140" r="4" class="an-hub"/><circle cx="128" cy="140" r="12" class="an-tyre"/><circle cx="128" cy="140" r="4" class="an-hub"/>`;
+  const HOUSE = `<rect x="16" y="88" width="76" height="62" class="an-wall"/><path d="M8 91 L54 56 L100 91 Z" class="an-roof"/><rect x="58" y="112" width="20" height="38" class="an-door"/><rect x="26" y="100" width="20" height="16" class="an-win"/>`;
+  const SPEAKER = `<rect x="40" y="52" width="64" height="98" rx="8" class="an-dk"/><circle cx="72" cy="80" r="13" class="an-cone"/><circle cx="72" cy="80" r="5" class="an-dk"/><circle cx="72" cy="120" r="20" class="an-cone"/><circle cx="72" cy="120" r="8" class="an-dk"/>`;
+  const WAVES = (p) => [["M116 106 Q126 120 116 134", 1], ["M130 96 Q146 120 130 144", 2], ["M144 86 Q166 120 144 154", 3]].map(([d, i]) => `<path d="${d}" class="an-wave ${p}w${i}"/>`).join("");
+  const METER = (p) => [0, 1, 2, 3, 4, 5].map(i => { const h = 14 + 11 * i, x = 196 + 17 * i; return `<rect x="${x}" y="${140 - h}" width="12" height="${h}" rx="2" class="an-bardim"/><rect x="${x}" y="${140 - h}" width="12" height="${h}" rx="2" class="${i > 3 ? "an-red" : "an-bar"} ${p}b${i + 1}"/>`; }).join("") + `<text x="238" y="158" text-anchor="middle" class="an-km">VOLUME</text>`;
   const S = {
     "wake-up": `<rect width="320" height="180" class="an-room"/>
       <g class="wu-win"><rect x="196" y="22" width="74" height="54" rx="3" class="an-sky"/><circle cx="233" cy="60" r="13" class="an-sun wu-sun"/><rect x="196" y="22" width="74" height="54" rx="3" class="an-frame"/></g>
@@ -52,7 +63,30 @@
       <g class="pu-tro">${TROPHY}</g><g class="pu-conf"><rect x="150" y="36" width="5" height="5" class="an-red"/><rect x="190" y="30" width="5" height="5" class="an-gold"/><rect x="212" y="48" width="5" height="5" class="an-red"/><rect x="132" y="52" width="5" height="5" class="an-gold"/></g>`,
     "give-up": `${GROUND}<g transform="translate(150 6)"><g class="gu-stuck">${CAR}</g></g><path d="M150 150 Q190 140 230 150 Q270 140 300 150 Z" class="an-gravel"/>
       <g class="gu-drv"><g transform="translate(126 0)"><g class="gu-lean">${BODY}${HEAD}${HELMET}</g></g></g>
-      <g class="gu-flag"><line x1="62" y1="150" x2="62" y2="86" class="an-pole"/><path d="M62 88 L98 92 L96 110 L62 108 Z" class="an-white gu-cloth"/></g>`
+      <g class="gu-flag"><line x1="62" y1="150" x2="62" y2="86" class="an-pole"/><path d="M62 88 L98 92 L96 110 L62 108 Z" class="an-white gu-cloth"/></g>`,
+    "look-for": `<rect width="320" height="180" class="an-room"/>${GROUND}
+      <rect x="26" y="104" width="76" height="22" rx="9" class="an-sofa2"/><rect x="26" y="118" width="76" height="32" rx="6" class="an-sofa"/>
+      <rect x="230" y="112" width="66" height="6" rx="2" class="an-wood"/><line x1="238" y1="118" x2="238" y2="150" class="an-chl"/><line x1="288" y1="118" x2="288" y2="150" class="an-chl"/>
+      <g transform="translate(160 0)">${BODY}<circle cx="0" cy="84" r="11" class="an-skin"/><g class="lf-eye"><circle cx="0" cy="82" r="1.6" class="an-eye"/></g><g class="lf-q"><text x="0" y="62" text-anchor="middle" class="an-q">?</text></g></g>
+      <g class="lf-mag"><circle cx="0" cy="0" r="11" class="an-mag"/><line x1="8" y1="8" x2="17" y2="17" class="an-maghd"/></g>`,
+    "run-out-of": `${GROUND}<line x1="0" y1="165" x2="320" y2="165" class="an-lane"/>${FUEL("ro-n")}<circle cx="272" cy="78" r="5" class="an-warnl ro-w"/>
+      <g class="ro-car">${CAR}<circle cx="-6" cy="126" r="7" class="an-smoke ro-puff"/></g>`,
+    "fill-up": `${GROUND}${FUEL("fu-n")}<rect x="34" y="64" width="44" height="86" rx="6" class="an-pump"/><rect x="42" y="74" width="28" height="34" rx="3" class="an-screen"/>
+      <rect x="47" y="78" width="18" height="26" rx="1" class="an-lvlbg"/><rect x="47" y="78" width="18" height="26" rx="1" class="an-lvl fu-lvl"/>
+      <path d="M78 96 C 112 96, 118 140, 150 118" class="an-hose"/><rect x="146" y="112" width="12" height="7" rx="2" class="an-dk"/><g transform="translate(140 0)">${CAR}</g>`,
+    "go-away": `<rect width="320" height="180" class="an-room"/>${GROUND}${HOUSE}<path d="M196 40 H252 M244 32 L252 40 L244 48" class="an-arrow ga-arr"/><g class="ga-drv">${BODY}${HEAD}</g>`,
+    "come-back": `<rect width="320" height="180" class="an-room"/>${GROUND}${HOUSE}<path d="M252 40 H196 M204 32 L196 40 L204 48" class="an-arrow cb-arr"/><g class="cb-drv">${LEFT(BODY + HEAD)}</g>`,
+    "turn-up": `<rect width="320" height="180" class="an-room"/>${SPEAKER}${WAVES("tu-")}${METER("tu-")}`,
+    "turn-down": `<rect width="320" height="180" class="an-room"/>${SPEAKER}${WAVES("td-")}${METER("td-")}`,
+    "sit-down": `<rect width="320" height="180" class="an-room"/>${GROUND}<g transform="translate(170 0)">${CHAIR}<g class="sd-si">${SIT}</g></g><g transform="translate(146 0)"><g class="sd-st">${LEFT(BODY + HEAD)}</g></g>
+      <path d="M232 60 V90 M225 83 L232 90 L239 83" class="an-arrow sd-arr"/>`,
+    "stand-up": `<rect width="320" height="180" class="an-room"/>${GROUND}<g transform="translate(170 0)">${CHAIR}<g class="su2-si">${SIT}</g></g><g transform="translate(146 0)"><g class="su2-st">${LEFT(BODY + HEAD)}</g></g>
+      <path d="M232 90 V60 M225 67 L232 60 L239 67" class="an-arrow su2-arr"/>`,
+    "get-on": `${GROUND}<g class="gn-bus">${BUS}</g><g class="gn-drv">${BODY}${HEAD}</g>`,
+    "get-off": `${GROUND}<g class="gf-bus">${BUS}</g><g class="gf-drv">${LEFT(BODY + HEAD)}</g>`,
+    "throw-away": `<rect width="320" height="180" class="an-room"/>${GROUND}<g transform="translate(80 0)">${BODY}${HEAD}<g transform="translate(9 102)"><g class="ta-arm"><line x1="0" y1="0" x2="0" y2="24" class="an-armln"/></g></g></g>
+      <path d="M236 112 L276 112 L270 150 L242 150 Z" class="an-bin"/><g class="ta-lid"><rect x="232" y="105" width="48" height="7" rx="2" class="an-dk"/></g>
+      <g class="ta-x"><g class="ta-y"><g class="ta-r"><rect x="-3.5" y="-8" width="7" height="16" rx="2" class="an-bottle"/><rect x="-1.5" y="-12" width="3" height="4" class="an-bottle"/></g></g></g>`
   };
   const svg = (key, label) => S[key] ? `<svg class="an an-${key}" viewBox="0 0 320 180" role="img" aria-label="${label || key.replace("-", " ")}">${S[key]}</svg>` : "";
   window.LINGUA_ANIM = { svg, keys: Object.keys(S) };

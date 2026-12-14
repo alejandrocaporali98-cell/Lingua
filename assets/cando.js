@@ -17,6 +17,7 @@ window.LINGUA_CANDO = {
   "14": ["Dar su opinión, comparar y decir si está de acuerdo o no, explicando por qué.", "Give his opinion, compare, and agree or disagree, explaining why."],
   "15": ["Hacer y responder preguntas en pasado (Where were you? What were you doing?) y dar razones con because.", "Ask and answer questions about the past and give reasons with because."],
   "16": ["Dar su opinión con razones y ejemplos, y decir si está de acuerdo o no de forma educada.", "Give his opinion with reasons and examples, and agree or disagree politely."],
+  "17": ["Usar 12 phrasal verbs nuevos (look for, run out of, fill up, come back, get on…) y elegir entre get in y get on.", "Use 12 new phrasal verbs (look for, run out of, fill up, come back, get on…) and choose between get in and get on."],
   "101": ["Hablar de la música que le gusta y recomendarla.", "Talk about the music she loves and recommend it."],
   "102": ["Contar de qué trata una serie y recomendarla.", "Explain what a series is about and recommend it."],
   "103": ["Usar los tiempos verbales más comunes juntos y sin confundirlos.", "Use the most common tenses together without mixing them up."],
@@ -58,5 +59,6 @@ window.LINGUA_CANDO = {
   "316": ["Tomar decisiones de producción musical en inglés y defenderlas: sonido, productor, colaboraciones y lanzamiento.", "Make and defend music production decisions in English: sound, producer, features and release."],
   "317": ["Interrogar, sacar conclusiones sobre el pasado (must have, can’t have, might have) y reportar lo que otros dijeron.", "Interrogate, draw conclusions about the past and report what other people said."],
   "318": ["Comparar y evaluar con precisión, defender una opinión y rebatir otra hablando de música a fondo.", "Compare and evaluate precisely, defend an opinion and push back, talking about music in depth."],
-  "401": ["Comparar y evaluar películas con precisión, defender una opinión y rebatir otra.", "Compare and evaluate films precisely, defend an opinion and push back."]
+  "401": ["Comparar y evaluar películas con precisión, defender una opinión y rebatir otra.", "Compare and evaluate films precisely, defend an opinion and push back."],
+  "402": ["Analizar escenas, actuaciones y oficio cinematográfico, y defender su postura con ejemplos concretos.", "Analyse scenes, performances and film craft, and defend a position with concrete examples."]
 };

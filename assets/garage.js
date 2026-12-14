@@ -126,7 +126,10 @@
       learned: "past simple and was / were" },
     "16": { name: "Pit Stop Pro", kind: "Race car", shape: "f1", body: "#0f766e", accent: "#f5f5f4", num: "16",
       hp: 1000, top: 345, zero: 2.6, about: "In my opinion, this is the best car in your garage. Do you agree? Give me two reasons!",
-      learned: "opinions, reasons, agreeing and disagreeing" }
+      learned: "opinions, reasons, agreeing and disagreeing" },
+    "17": { name: "Full Tank", kind: "Rally car", shape: "rally", body: "#0e7490", accent: "#f5f5f4", num: "17",
+      hp: 620, top: 235, zero: 3.3, about: "Fill it up, turn up the music and go away for the weekend. Don't run out of petrol!",
+      learned: "phrasal verbs, part 2" }
   };
   const MAX = { hp: 1000, top: 350 };
 
