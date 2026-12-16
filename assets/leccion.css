@@ -530,7 +530,8 @@ body.present .ov-side { position: static; }
 
 /* ── Phrasal verb animations (assets/anim.js) ── */
 .an { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #f8f5ef; border-radius: 18px; }
-.an * { animation-fill-mode: both; animation-timing-function: ease-in-out; }
+/* Scenes must stay on their last frame when they finish (the scene rules use the animation shorthand, which would reset this) */
+.an * { animation-fill-mode: both !important; animation-timing-function: ease-in-out; }
 .an-gr { stroke: #a8a29e; stroke-width: 2; } .an-lane { stroke: #d6d3d1; stroke-width: 3; stroke-dasharray: 18 14; }
 .an-red { fill: #c8102e; } .an-dk { fill: #1c1917; } .an-tyre { fill: #1c1917; } .an-hub { fill: #a8a29e; }
 .an-suit { fill: #1e3a8a; } .an-skin { fill: #e0b48f; } .an-eye { fill: #1c1917; } .an-eyel { stroke: #1c1917; stroke-width: 1.8; stroke-linecap: round; fill: none; }
@@ -836,3 +837,42 @@ body.present .ov-side { position: static; }
 @media (max-width: 760px) { .wr-s { opacity: .55; } .wr.has-mq { padding-bottom: 96px; } }
 @media (prefers-reduced-motion: reduce) { .wr, .wr *, .wr::before { animation: none !important; clip-path: none !important; } .wr-cf { display: none; } }
 .wr.k-outro .wr-big, .wr.k-persona .wr-big { max-width: 11ch; } .wr.k-title .wr-big { max-width: 12ch; }
+
+/* Wrapped: words mosaic, phrasal verb wall, garage parade */
+.wr-bento { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: auto auto; gap: clamp(6px, 1vw, 12px); min-height: 0; }
+.wr-bento .wr-bx:first-child { grid-row: span 2; }
+.wr-bx { border-radius: clamp(12px, 1.6vw, 20px); padding: clamp(9px, 1.2vw, 15px); display: flex; flex-direction: column; gap: 4px; color: #fff; min-width: 0; position: relative; }
+.wr-bx.c-red { background: #c8102e; } .wr-bx.c-amber { background: #f5c518; color: #0b0f19; } .wr-bx.c-teal { background: #0e7490; } .wr-bx.c-orange { background: #c2410c; } .wr-bx.c-cream { background: #f5efe4; color: #0b0f19; } .wr-bx.c-green { background: #15803d; }
+.wr-bx-top { display: flex; align-items: center; gap: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: clamp(.6em, 1.05vw, .82em); opacity: .9; }
+.wr-ic { width: clamp(18px, 2.2vw, 28px); height: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wr-bx b { font-size: clamp(1em, 2vw, 1.6em); line-height: 1.05; letter-spacing: -.02em; margin-top: auto; padding-top: 4px; }
+.wr-bento .wr-bx:first-child b { font-size: clamp(1.4em, 3.4vw, 2.7em); }
+.wr-bx ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font-weight: 700; font-size: clamp(.64em, 1.1vw, .9em); opacity: .9; }
+
+.wr.go .wr-bx { animation: wr-tile .7s cubic-bezier(.34, 1.4, .64, 1) both; animation-delay: calc(var(--t0) + .3s + var(--d) * 110ms); }
+@keyframes wr-tile { from { opacity: 0; transform: translateY(30px) scale(.85) rotate(-2deg); } to { opacity: 1; transform: none; } }
+.wr.k-animwall .wr-body { align-content: center; height: 100%; }
+.wr-wall { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(5px, .8vw, 10px); }
+.wr-at { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; display: grid; gap: 3px; text-align: center; opacity: .25; transform: scale(.92); transition: opacity .35s, transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.wr-at.lit { opacity: 1; transform: none; }
+.wr-at-an { display: block; aspect-ratio: 16 / 9; border-radius: clamp(8px, 1vw, 12px); background: rgba(255,255,255,.12); overflow: hidden; }
+.wr-at-an .an { border-radius: 0; }
+.wr-at-l { font-weight: 800; font-size: clamp(.55em, 1vw, .82em); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wr-at:focus-visible { outline: 3px solid var(--wr-acc); outline-offset: 2px; border-radius: 10px; }
+.wr.k-garage .wr-body { height: 100%; grid-template-rows: auto 1fr; }
+.wr-gtop { display: grid; gap: clamp(4px, .8vw, 10px); }
+.wr-road { align-self: end; display: grid; gap: clamp(6px, 1vw, 12px); margin: 0 calc(clamp(22px, 4.5vw, 64px) * -1); }
+.wr-lane { position: relative; overflow: hidden; background: #1c2230; padding: clamp(4px, .6vw, 8px) 0 2px; border-top: 2px dashed rgba(255,255,255,.18); }
+.wr-lane:last-child { border-bottom: 2px dashed rgba(255,255,255,.18); }
+.wr-lane-in { display: flex; width: max-content; gap: clamp(18px, 3vw, 46px); padding-left: clamp(18px, 3vw, 46px); }
+.wr.go .wr-lane-in { animation: wr-parade var(--sp) linear infinite; animation-delay: calc(var(--d) * -4s); }
+@keyframes wr-parade { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.wr-lane figure { margin: 0; width: clamp(96px, 13vw, 180px); display: grid; gap: 0; text-align: center; }
+.wr-lane .car-svg { width: 100%; height: auto; } .wr-lane figcaption { font-size: clamp(.55em, .95vw, .78em); font-weight: 800; opacity: .8; margin-top: -4px; }
+.wr.go .wr-lane { animation: wr-lanein .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--t0) + .35s + var(--d) * 120ms); }
+@keyframes wr-lanein { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@media (max-width: 760px) {
+  .wr-bento { grid-template-columns: 1fr 1fr; grid-template-rows: auto; } .wr-bento .wr-bx:first-child { grid-row: auto; grid-column: span 2; }
+  .wr-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .wr-road { margin: 0 -22px; }
+}
+@media (prefers-reduced-motion: reduce) { .wr-lane-in { animation: none !important; } .wr-at { opacity: 1; transform: none; } }

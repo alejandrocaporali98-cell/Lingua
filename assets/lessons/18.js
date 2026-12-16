@@ -111,27 +111,63 @@ window.CLASE = {
     "say": "I learned 156 new words and phrases, like horsepower, overtake and referee."
    },
    {
-    "kind": "chips",
+    "kind": "bento",
     "bg": "black",
     "eb": "Some of your favourites",
     "title": "Words you can use now",
-    "items": [
-     "horsepower",
-     "top speed",
-     "steering wheel",
-     "qualifying",
-     "villain",
-     "subtitles",
-     "penalty",
-     "goalkeeper",
-     "the pit crew",
-     "to overtake",
-     "neon lights",
-     "a road trip",
-     "a full tank",
-     "the safety car",
-     "realistic",
-     "level up"
+    "groups": [
+     {
+      "t": "Race weekend",
+      "icon": "flag",
+      "c": "red",
+      "items": [
+       "to overtake",
+       "qualifying",
+       "the pit crew",
+       "the safety car",
+       "a pit stop"
+      ]
+     },
+     {
+      "t": "Cars",
+      "icon": "car",
+      "c": "amber",
+      "items": [
+       "horsepower",
+       "top speed",
+       "steering wheel"
+      ]
+     },
+     {
+      "t": "Matchday",
+      "icon": "ball",
+      "c": "teal",
+      "items": [
+       "penalty",
+       "goalkeeper",
+       "referee"
+      ]
+     },
+     {
+      "t": "Shows",
+      "icon": "play",
+      "c": "cream",
+      "items": [
+       "villain",
+       "subtitles",
+       "overrated"
+      ]
+     },
+     {
+      "t": "Games",
+      "icon": "pad",
+      "c": "orange",
+      "items": [
+       "level up",
+       "realistic",
+       "co-op"
+      ]
+     }
     ],
     "say": "Some of my favourite words are… I like them because…"
    },
@@ -175,43 +211,115 @@ window.CLASE = {
     "mq": "wake up · speed up · run out of · fill up · give up · come back · "
    },
    {
-    "kind": "chips",
+    "kind": "animwall",
     "bg": "teal",
     "eb": "Your phrasal verbs",
     "title": "All 24 of them",
     "items": [
-     "wake up",
-     "put on",
-     "take off",
-     "get in",
-     "get out",
-     "turn on",
-     "turn off",
-     "speed up",
-     "slow down",
-     "break down",
-     "pick up",
-     "give up",
-     "look for",
-     "run out of",
-     "fill up",
-     "go away",
-     "come back",
-     "turn up",
-     "turn down",
-     "sit down",
-     "stand up",
-     "get on",
-     "get off",
-     "throw away"
+     {
+      "en": "wake up",
+      "anim": "wake-up"
+     },
+     {
+      "en": "put on",
+      "anim": "put-on"
+     },
+     {
+      "en": "take off",
+      "anim": "take-off"
+     },
+     {
+      "en": "get in",
+      "anim": "get-in"
+     },
+     {
+      "en": "get out",
+      "anim": "get-out"
+     },
+     {
+      "en": "turn on",
+      "anim": "turn-on"
+     },
+     {
+      "en": "turn off",
+      "anim": "turn-off"
+     },
+     {
+      "en": "speed up",
+      "anim": "speed-up"
+     },
+     {
+      "en": "slow down",
+      "anim": "slow-down"
+     },
+     {
+      "en": "break down",
+      "anim": "break-down"
+     },
+     {
+      "en": "pick up",
+      "anim": "pick-up"
+     },
+     {
+      "en": "give up",
+      "anim": "give-up"
+     },
+     {
+      "en": "look for",
+      "anim": "look-for"
+     },
+     {
+      "en": "run out of",
+      "anim": "run-out-of"
+     },
+     {
+      "en": "fill up",
+      "anim": "fill-up"
+     },
+     {
+      "en": "go away",
+      "anim": "go-away"
+     },
+     {
+      "en": "come back",
+      "anim": "come-back"
+     },
+     {
+      "en": "turn up",
+      "anim": "turn-up"
+     },
+     {
+      "en": "turn down",
+      "anim": "turn-down"
+     },
+     {
+      "en": "sit down",
+      "anim": "sit-down"
+     },
+     {
+      "en": "stand up",
+      "anim": "stand-up"
+     },
+     {
+      "en": "get on",
+      "anim": "get-on"
+     },
+     {
+      "en": "get off",
+      "anim": "get-off"
+     },
+     {
+      "en": "throw away",
+      "anim": "throw-away"
+     }
     ],
-    "say": "My favourite phrasal verb is… because…"
+    "say": "My favourite phrasal verb is… because… Look at this animation!"
    },
    {
     "kind": "garage",
     "bg": "black",
     "eb": "Your garage",
-    "title": "cars unlocked this year",
+    "title": "cars in your garage",
     "cars": [
      "01",
      "02",

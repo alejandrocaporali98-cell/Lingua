@@ -873,6 +873,15 @@
   const wrE = t => G.esc(wrFill(t));
   // Big text comes in word by word, each word rising out of its own mask
   const wrW = t => wrFill(t).split(/\s+/).filter(Boolean).map((w, k) => `<span class="wr-w"><i style="--k:${k}">${G.esc(w)}</i></span>`).join(" ");
+  const WR_ICON = {
+    car: '<path d="M3 15l2-5c.4-1 1.2-1.6 2.3-1.6h9.4c1.1 0 1.9.6 2.3 1.6l2 5v3h-3M6 18H3v-3h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/><path d="M9 4v8M13 4v8M5 8h11"/>',
+    ball: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3.5v4M15.4 10l3.8-1.4M14.1 14l2.3 3.4M9.9 14l-2.3 3.4M8.6 10L4.8 8.6"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/>',
+    pad: '<path d="M7 8h10a4 4 0 0 1 4 4v1.5a3.5 3.5 0 0 1-6.3 2.1L14 15h-4l-.7.6A3.5 3.5 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="17.6" cy="13.2" r=".8"/>',
+    road: '<path d="M8 3L4 21M16 3l4 18"/><path d="M12 4v3M12 10.5v3M12 17v3"/>'
+  };
+  const wrIcon = k => `<svg class="wr-ic" viewBox="0 0 24 24" aria-hidden="true">${WR_ICON[k] || ""}</svg>`;
   const WR_BG = { navy: "#0b1d3a", red: "#c8102e", teal: "#0e7490", amber: "#f5c518", cream: "#f5efe4", black: "#0b0f19", orange: "#c2410c" };
   const WR_INK = ["#c8102e", "#f5c518", "#0e7490", "#f5efe4", "#0b1d3a", "#c2410c", "#22c55e"];
   // Floating shapes: a fixed layout per slide, kept to the edges so they never cover the text
@@ -894,9 +903,14 @@
     else if (S.kind === "journey") body = `${eb}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-mods">${S.mods.map((m, k) => `<div class="wr-mod" style="--d:${k}"><span>${wrE(m.t)}</span><ul>${m.l.map(x => `<li>${wrE(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
     else if (S.kind === "chips") body = `${eb}${S.n ? `<div class="wr-num sm" data-count="${+S.n}">${+S.n}</div>` : ""}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-chips">${S.items.map((c, k) => `<span style="--d:${k}">${wrE(c)}</span>`).join("")}</div>`;
     else if (S.kind === "garage") {
+      // A parade: the cars drive past on three lanes, each lane at its own speed
       const cars = (S.cars || []).map(id => { const c = G.garage && G.garage.car(id); return c ? Object.assign({}, c, ((G.store.get("studio." + id, null) || {}).design) || {}) : null; }).filter(Boolean);
-      body = `${eb}<div class="wr-num sm" data-count="${cars.length}">${cars.length}</div><h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-garage">${cars.map((c, k) => `<figure style="--d:${k}">${G.garage.svg(c)}<figcaption>${G.esc(c.name)}</figcaption></figure>`).join("")}</div>`;
-    } else if (S.kind === "team") {
+      const lanes = [0, 1, 2].map(l => cars.filter((_, k) => k % 3 === l));
+      const lane = (cs, l) => { const one = cs.map(c => `<figure>${G.garage.svg(c)}<figcaption>${G.esc(c.name)}</figcaption></figure>`).join(""); return `<div class="wr-lane" style="--d:${l};--sp:${[26, 19, 31][l]}s"><div class="wr-lane-in">${one}${one}</div></div>`; };
+      body = `<div class="wr-gtop">${eb}<div class="wr-num sm" data-count="${cars.length}">${cars.length}</div><h3 class="wr-h">${wrE(S.title)}</h3></div><div class="wr-road">${lanes.map(lane).join("")}</div>`;
+    }
+    else if (S.kind === "bento") body = `${eb}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-bento">${S.groups.map((g, k) => `<div class="wr-bx c-${g.c}" style="--d:${k}"><div class="wr-bx-top">${wrIcon(g.icon)}<span>${wrE(g.t)}</span></div><b>${wrE(g.items[0])}</b><ul>${g.items.slice(1).map(x => `<li>${wrE(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+    else if (S.kind === "animwall") body = `${eb}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-wall">${S.items.map((it, k) => `<button type="button" class="wr-at" data-an="${G.esc(it.anim)}" data-k="${k}" aria-label="${G.esc(it.en)}"><span class="wr-at-an"></span><span class="wr-at-l">${G.esc(it.en)}</span></button>`).join("")}</div>`; else if (S.kind === "team") {
       const s10 = G.store.get("studio.10", null) || {}, s11 = G.store.get("studio.11", null) || {};
       const res = (r, track) => `<div class="wr-tile" style="--d:${track === S.r1 ? 0 : 1}"><span>${G.esc(track)}</span><b>${r && r.p1 ? "P" + r.p1 : "Raced"}</b><small>${r && r.p1 ? (r.p1 === 1 ? "Victory!" : r.p1 <= 3 ? "Podium!" : r.p1 <= 10 ? "In the points" : "Finished the race") : "Your first season"}</small></div>`;
       body = `${eb}<h2 class="wr-big md">${wrW(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}<div class="wr-tiles">${res(s10.result, S.r1)}${res(s11.result, S.r2)}</div>`;
@@ -932,6 +946,10 @@
       stage.querySelector("#wrS").style.background = WR_BG[prev || S.bg || "navy"];
       card.style.setProperty("--wx", wx); card.style.setProperty("--wy", wy);
       card.className = "wr bg-" + (S.bg || "navy") + " k-" + S.kind + (S.mq ? " has-mq" : "") + (wipe ? " wipe" : prev ? " fade" : ""); card.innerHTML = wrCard(S, i, N); void card.offsetWidth; card.classList.add("go"); wrCount(card);
+      if (S.kind === "animwall" && window.LINGUA_ANIM) {
+        const tiles = [...card.querySelectorAll(".wr-at")], put = t => { const h = t.querySelector(".wr-at-an"); h.innerHTML = ""; void h.offsetWidth; h.innerHTML = window.LINGUA_ANIM.svg(t.dataset.an, t.getAttribute("aria-label")); t.classList.add("lit"); };
+        tiles.forEach((t, k) => { setTimeout(() => { if (document.body.contains(t)) put(t); }, (wipe ? 500 : 250) + k * 140); t.onclick = e => { e.stopPropagation(); put(t); }; });
+      }
       prev = S.bg || "navy";
       stage.querySelector("#wrN").textContent = (i + 1) + " / " + N;
       stage.querySelector("#wrPrev").disabled = i === 0; stage.querySelector("#wrNext").textContent = i < N - 1 ? "Next →" : "Start again";
