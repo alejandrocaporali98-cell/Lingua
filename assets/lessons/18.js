@@ -30,7 +30,12 @@ window.CLASE = {
     "eb": "Lingua · 2026",
     "big": "{name}’s English Wrapped",
     "sub": "Seventeen lessons. Four modules. One big year.",
-    "say": "Hi everyone! My name is {name}, and today I’m going to show you my year of English."
+    "say": "Hi everyone! My name is {name}, and today I’m going to show you my year of English.",
+    "mq": "English Wrapped · 2026 · Seventeen lessons · ",
+    "sticker": [
+     "LINGUA · ENGLISH · 2026 · ",
+     "A2"
+    ]
    },
    {
     "kind": "stat",
@@ -166,7 +171,8 @@ window.CLASE = {
     "n": 24,
     "label": "phrasal verbs",
     "sub": "Each one with its own animation.",
-    "say": "I learned 24 phrasal verbs. For example: wake up, speed up and run out of."
+    "say": "I learned 24 phrasal verbs. For example: wake up, speed up and run out of.",
+    "mq": "wake up · speed up · run out of · fill up · give up · come back · "
    },
    {
     "kind": "chips",
@@ -293,7 +299,11 @@ window.CLASE = {
      "Funny",
      "Fast learner"
     ],
-    "say": "My English personality is The Racer Who Never Gives Up. I think it’s true because…"
+    "say": "My English personality is The Racer Who Never Gives Up. I think it’s true because…",
+    "sticker": [
+     "ENGLISH PERSONALITY · 2026 · ",
+     "YOU"
+    ]
    },
    {
     "kind": "rank",
@@ -330,7 +340,12 @@ window.CLASE = {
     "eb": "2027 is loading…",
     "big": "See you next season!",
     "sub": "Next: Monaco, more phrasal verbs and the road to B1.",
-    "say": "Next year, I want to… Thank you for listening! Do you have any questions?"
+    "say": "Next year, I want to… Thank you for listening! Do you have any questions?",
+    "mq": "See you in 2027 · Next season · Monaco · B1 · ",
+    "sticker": [
+     "SEASON 2026 · CHAMPION · ",
+     "#1"
+    ]
    }
   ],
   "plan": [

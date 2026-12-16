@@ -871,12 +871,25 @@
     return String(t == null ? "" : t).replace(/\{name\}/g, wrName()).replace(/\{team\}/g, s10.title || s11.title || WR.teamDefault || "your team").replace(/\{game\}/g, s12.title || WR.gameDefault || "your game");
   }
   const wrE = t => G.esc(wrFill(t));
+  // Big text comes in word by word, each word rising out of its own mask
+  const wrW = t => wrFill(t).split(/\s+/).filter(Boolean).map((w, k) => `<span class="wr-w"><i style="--k:${k}">${G.esc(w)}</i></span>`).join(" ");
+  const WR_BG = { navy: "#0b1d3a", red: "#c8102e", teal: "#0e7490", amber: "#f5c518", cream: "#f5efe4", black: "#0b0f19", orange: "#c2410c" };
+  const WR_INK = ["#c8102e", "#f5c518", "#0e7490", "#f5efe4", "#0b1d3a", "#c2410c", "#22c55e"];
+  // Floating shapes: a fixed layout per slide, kept to the edges so they never cover the text
+  function wrShapes(i, bg) {
+    const spots = [[86, 8, 13], [74, 70, 9], [93, 46, 7], [62, 88, 6], [4, 86, 7], [50, 4, 5], [96, 84, 10], [80, 30, 5]];
+    const kinds = ["circle", "ring", "pill", "square", "half", "flag", "circle", "ring"];
+    const own = WR_BG[bg] || "", cols = WR_INK.filter(c => c !== own);
+    return spots.map((sp, k) => { const kind = kinds[(k + i) % kinds.length], c = cols[(k * 3 + i) % cols.length], sz = sp[2] + ((i * 7 + k * 5) % 5);
+      return `<span class="wr-s ${kind}" style="--x:${sp[0]}%;--y:${sp[1]}%;--sz:${sz}vmin;--c:${c};--d:${k};--r:${(i * 37 + k * 53) % 90 - 45}deg"></span>`; }).join("");
+  }
+  const wrSticker = (txt, mid) => `<svg class="wr-sticker" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="wrc${C.id}" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="58" class="wr-st-bg"/><g class="wr-st-spin"><text><textPath href="#wrc${C.id}">${G.esc(txt)}</textPath></text></g><text x="60" y="68" text-anchor="middle" class="wr-st-mid">${G.esc(mid)}</text></svg>`;
   function wrCard(S, i, N) {
     const bars = `<div class="wr-bars">${Array.from({ length: N }, (_, k) => `<span class="${k < i ? "done" : k === i ? "on" : ""}"></span>`).join("")}</div>`;
     const eb = S.eb ? `<span class="wr-eb">${wrE(S.eb)}</span>` : "";
     let body = "";
-    if (S.kind === "title" || S.kind === "outro") body = `${eb}<h2 class="wr-big">${wrE(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}`;
-    else if (S.kind === "stat") body = `${eb}<div class="wr-num" data-count="${+S.n}">${(+S.n).toLocaleString("en-US")}</div><p class="wr-lab">${wrE(S.label)}</p>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}`;
+    if (S.kind === "title" || S.kind === "outro") body = `${eb}<h2 class="wr-big">${wrW(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}`;
+    else if (S.kind === "stat") body = `${eb}<div class="wr-num" data-count="${+S.n}">${(+S.n).toLocaleString("en-US")}</div><p class="wr-lab">${wrW(S.label)}</p>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}`;
     else if (S.kind === "rank") body = `${eb}<h3 class="wr-h">${wrE(S.title)}</h3><ol class="wr-rank">${S.items.map((it, k) => `<li style="--d:${k}"><b>${k + 1}</b><span><strong>${wrE(it.t)}</strong>${it.s ? `<small>${wrE(it.s)}</small>` : ""}</span></li>`).join("")}</ol>`;
     else if (S.kind === "journey") body = `${eb}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-mods">${S.mods.map((m, k) => `<div class="wr-mod" style="--d:${k}"><span>${wrE(m.t)}</span><ul>${m.l.map(x => `<li>${wrE(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
     else if (S.kind === "chips") body = `${eb}${S.n ? `<div class="wr-num sm" data-count="${+S.n}">${+S.n}</div>` : ""}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-chips">${S.items.map((c, k) => `<span style="--d:${k}">${wrE(c)}</span>`).join("")}</div>`;
@@ -886,16 +899,19 @@
     } else if (S.kind === "team") {
       const s10 = G.store.get("studio.10", null) || {}, s11 = G.store.get("studio.11", null) || {};
       const res = (r, track) => `<div class="wr-tile" style="--d:${track === S.r1 ? 0 : 1}"><span>${G.esc(track)}</span><b>${r && r.p1 ? "P" + r.p1 : "Raced"}</b><small>${r && r.p1 ? (r.p1 === 1 ? "Victory!" : r.p1 <= 3 ? "Podium!" : r.p1 <= 10 ? "In the points" : "Finished the race") : "Your first season"}</small></div>`;
-      body = `${eb}<h2 class="wr-big md">${wrE(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}<div class="wr-tiles">${res(s10.result, S.r1)}${res(s11.result, S.r2)}</div>`;
+      body = `${eb}<h2 class="wr-big md">${wrW(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}<div class="wr-tiles">${res(s10.result, S.r1)}${res(s11.result, S.r2)}</div>`;
     } else if (S.kind === "duo") body = `${eb}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-duo"><div style="--d:0"><span>${wrE(S.a.label)}</span><p>“${wrE(S.a.text)}”</p></div><div style="--d:1"><span>${wrE(S.b.label)}</span><p>“${wrE(S.b.text)}”</p></div></div>`;
-    else if (S.kind === "persona") body = `${eb}<h2 class="wr-big md">${wrE(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}<div class="wr-chips">${(S.items || []).map((c, k) => `<span style="--d:${k}">${wrE(c)}</span>`).join("")}</div>`;
-    return `${bars}<div class="wr-body">${body}</div><span class="wr-mark" aria-hidden="true">${G.esc(WR.mark || "Lingua")} · ${G.esc(WR.year || "")}</span>`;
+    else if (S.kind === "persona") body = `${eb}<h2 class="wr-big md">${wrW(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}<div class="wr-chips">${(S.items || []).map((c, k) => `<span style="--d:${k}">${wrE(c)}</span>`).join("")}</div>`;
+    const mq = S.mq ? `<div class="wr-mq" aria-hidden="true"><div>${Array(6).fill(`<span>${G.esc(wrFill(S.mq))}</span>`).join("")}</div></div>` : "";
+    const st = S.sticker ? wrSticker(S.sticker[0], S.sticker[1]) : "";
+    const cf = S.kind === "outro" ? Array.from({ length: 42 }, (_, k) => `<i class="wr-cf" style="--x:${(k * 37) % 100}%;--d:${(k * 0.13) % 2.4}s;--t:${2.6 + (k % 5) * .5}s;--c:${["#c8102e", "#f5c518", "#0e7490", "#c2410c"][k % 4]};--r:${(k * 47) % 360}deg"></i>`).join("") : "";
+    return `<div class="wr-fx" aria-hidden="true">${wrShapes(i, S.bg || "navy")}${cf}</div>${mq}${st}${bars}<div class="wr-body">${body}</div><span class="wr-mark" aria-hidden="true">${G.esc(WR.mark || "Lingua")} · ${G.esc(WR.year || "")}</span>`;
   }
   function wrCount(root) {
     root.querySelectorAll("[data-count]").forEach(el => {
       const end = +el.dataset.count, t0 = performance.now(), D = 1300;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = end.toLocaleString("en-US"); return; }
-      const step = t => { const k = Math.min(1, (t - t0) / D), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString("en-US"); if (k < 1 && document.body.contains(el)) requestAnimationFrame(step); };
+      const step = t => { const k = Math.min(1, (t - t0) / D), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString("en-US"); if (k < 1 && document.body.contains(el)) requestAnimationFrame(step); else el.classList.add("pop"); };
       el.textContent = "0"; requestAnimationFrame(step);
     });
   }
@@ -904,25 +920,29 @@
     let i = Math.min(+G.store.get(wrKey, 0) || 0, N - 1), notes = G.store.get("wrapped.notes", true) !== false;
     stage.innerHTML = head(x.t, x.intro) + `
       <div class="wr-wrap" id="wrW">
-        <div class="wr" id="wrC" tabindex="0" role="region" aria-roledescription="slide" aria-live="polite"></div>
+        <div class="wr-stage" id="wrS"><div class="wr" id="wrC" tabindex="0" role="region" aria-roledescription="slide" aria-live="polite"></div></div>
         <div class="wr-ctl"><button type="button" class="btn sm" id="wrPrev" aria-label="Previous slide">←</button><span class="muted" id="wrN"></span><button type="button" class="btn primary sm" id="wrNext">Next →</button>
           <span style="flex:1"></span><label class="wr-tg"><input type="checkbox" id="wrNotes" ${notes ? "checked" : ""}> Speaking notes</label><button type="button" class="btn sm" id="wrFull">Full screen</button></div>
         <div class="wr-say" id="wrSay" ${notes ? "" : "hidden"}></div>
       </div>${pvPanel(x)}` + pager();
     const card = stage.querySelector("#wrC"), say = stage.querySelector("#wrSay");
+    let prev = null, wx = "88%", wy = "50%";
     const draw = () => {
-      const S = SL[i];
-      card.className = "wr bg-" + (S.bg || "navy") + " k-" + S.kind; card.innerHTML = wrCard(S, i, N); void card.offsetWidth; card.classList.add("go"); wrCount(card);
+      const S = SL[i], wipe = prev && prev !== (S.bg || "navy");
+      stage.querySelector("#wrS").style.background = WR_BG[prev || S.bg || "navy"];
+      card.style.setProperty("--wx", wx); card.style.setProperty("--wy", wy);
+      card.className = "wr bg-" + (S.bg || "navy") + " k-" + S.kind + (S.mq ? " has-mq" : "") + (wipe ? " wipe" : prev ? " fade" : ""); card.innerHTML = wrCard(S, i, N); void card.offsetWidth; card.classList.add("go"); wrCount(card);
+      prev = S.bg || "navy";
       stage.querySelector("#wrN").textContent = (i + 1) + " / " + N;
       stage.querySelector("#wrPrev").disabled = i === 0; stage.querySelector("#wrNext").textContent = i < N - 1 ? "Next →" : "Start again";
       say.innerHTML = S.say ? `<span class="eyebrow">Say it</span><p>${wrE(S.say)}</p>` : "";
       G.store.set(wrKey, i);
       if (i === N - 1 && G.game) G.game.award(20, { once: "wrapped." + C.id, label: "You watched your whole year" });
     };
-    const go = d => { i = (i + d + N) % N; draw(); G.sfx && G.sfx("pop"); };
+    const go = (d, x, y) => { wx = x || (d > 0 ? "88%" : "12%"); wy = y || "50%"; i = (i + d + N) % N; draw(); G.sfx && G.sfx("pop"); };
     stage.querySelector("#wrPrev").onclick = () => go(-1);
     stage.querySelector("#wrNext").onclick = () => go(1);
-    card.onclick = e => { const r = card.getBoundingClientRect(); go(e.clientX - r.left < r.width * .3 ? -1 : 1); };
+    card.onclick = e => { const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; go(x < r.width * .3 ? -1 : 1, Math.round(x / r.width * 100) + "%", Math.round(y / r.height * 100) + "%"); };
     stage.querySelector("#wrNotes").onchange = e => { notes = e.target.checked; G.store.set("wrapped.notes", notes); say.hidden = !notes; };
     stage.querySelector("#wrFull").onclick = () => { const w = stage.querySelector("#wrW"); if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) w.requestFullscreen().catch(() => {}); };
     const key = e => { if (!document.body.contains(card)) { document.removeEventListener("keydown", key); return; } if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
