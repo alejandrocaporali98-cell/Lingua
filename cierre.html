@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clases de Inglés · Reporte de fin de semestre</title>
+<title>Clases de Inglés · Reporte de fin de año</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts-doc.css">
@@ -124,7 +124,7 @@
     const CAN = window.LINGUA_CANDO || {}, can = x => /^\d+$/.test(String(x)) ? ((CAN[x] || [])[0] || "") : x;
     if (!D) { doc.innerHTML = `<p class="empty">Este reporte necesita su enlace completo. Pide a tu maestro que te lo vuelva a enviar.</p>`; return; }
     if (D.acc) document.documentElement.style.setProperty("--acc", D.acc);
-    document.title = "Reporte de fin de semestre · " + (D.n || "");
+    document.title = "Reporte de fin de año · " + (D.n || "");
     try {
       const K = D.kpi || [], kv = i => (K[i] || [])[0] || "";
       const GR = ["En desarrollo", "Bien", "Muy bien", "Sobresaliente"];
@@ -139,7 +139,7 @@
         <div class="org"><b>Lingua</b><span>Clases de inglés</span></div>
         <div class="doc-id">Reporte de evaluación<br>${esc(D.per)}<br>Emitido el ${esc(D.fecha)}</div>
       </div><div class="thin"></div>
-      <h1>Reporte de fin de semestre</h1>
+      <h1>Reporte de fin de año</h1>
 
       <div class="blk"><div class="band">1. Datos del alumno</div>
       <table class="grid"><tbody>
@@ -168,18 +168,18 @@
       </tr></tbody></table>
       <table class="gen"><tbody>${(D.facts || []).map(f => `<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
 
-      <div class="band">5. Contenidos del semestre</div>
+      <div class="band">5. Contenidos del año</div>
       <p class="txt">${esc(D.learnLead)}</p>
       <table class="ct"><thead><tr><th>Módulo</th><th>Lección</th><th>Lo que aprendió</th></tr></thead><tbody>
         ${D.mods.map(m => `<tr class="ctg"><td colspan="3">${esc(m.t)}<span>${esc(m.k)}</span></td></tr>` + m.l.map((l, i) => `<tr>${i === 0 ? `<td class="m" rowspan="${m.l.length}">${esc(m.t)}<span>${esc(m.k)}</span></td>` : ""}<td class="t">${esc(l[0])}</td><td>${esc(dot(can(l[1])))}</td></tr>`).join("")).join("")}
       </tbody></table>
       <p class="tot"><b>Gramática trabajada:</b> ${esc(D.gram.join("; "))}.</p>
-      <p class="tot"><b>Totales del semestre:</b> ${K.map(k => esc(k[0] + " " + k[1])).join(" · ")}.</p>
+      <p class="tot"><b>Totales del año:</b> ${K.map(k => esc(k[0] + " " + k[1])).join(" · ")}.</p>
 
       <div class="blk"><div class="band">6. Comentario final</div>
       <p class="txt">${esc(D.close)}</p>
       <div class="sign"><div class="dt">${esc(D.fecha)}</div><div class="ln">Lingua<span>Clases de inglés</span></div></div></div>
-      <div class="foot"><span>Lingua · Reporte de fin de semestre · ${esc(D.n)}</span><span>Niveles según el Marco Común Europeo de Referencia para las Lenguas (MCER)</span></div>`;
+      <div class="foot"><span>Lingua · Reporte de fin de año · ${esc(D.n)}</span><span>Niveles según el Marco Común Europeo de Referencia para las Lenguas (MCER)</span></div>`;
     } catch (e) { doc.innerHTML = `<p class="empty">No se pudo abrir este reporte. Pide a tu maestro que te vuelva a enviar el enlace.</p>`; }
   }
 })();
