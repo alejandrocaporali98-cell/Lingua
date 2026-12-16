@@ -13,7 +13,9 @@
   const PV = C.phrasal || null;
   // A "Versus" lesson (C.versus): head-to-head matchups; student and teacher each pick a side and defend it
   const VS = C.versus || null;
-  const ALL = MY ? MY.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : PV ? PV.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : VS ? VS.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : ST ? ST.stages.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : DB ? [
+  // A "Wrapped" lesson (C.wrapped): a year-in-review story the student presents, slide by slide
+  const WR = C.wrapped || null;
+  const ALL = MY ? MY.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : PV ? PV.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : VS ? VS.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : WR ? WR.sections.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : ST ? ST.stages.map(x => ({ id: x.id, t: x.t, min: x.min || 10 })) : DB ? [
     ...(DB.hot && DB.hot.length ? [{ id: "hot", t: "Hot takes", min: 10 }] : []),
     ...(DB.kit && DB.kit.length ? [{ id: "kit", t: "Debate toolkit", min: 8 }] : []),
     ...DB.rounds.map((r, i) => ({ id: "r" + (i + 1), t: r.t, min: r.min || 20 })),
@@ -155,6 +157,7 @@
     quiz = null; clearInterval(tick);
     const id = SECS[st.sec].id;
     if (MY) { ({ case: drawCase, suspects: drawSuspects, evidence: drawEvidence, timeline: drawTimeline, deduce: drawDeduce, accuse: drawAccuse })[id](MY.sections.find(x => x.id === id)); wirePager(); return; }
+    if (WR) { const x = WR.sections.find(z => z.id === id); ({ show: wrShow, present: wrPresent })[x.kind](x); wirePager(); return; }
     if (VS) { const x = VS.sections.find(z => z.id === id); ({ kit: vsKit, round: vsRound, final: vsFinal })[x.kind](x); wirePager(); return; }
     if (PV) { ({ intro: pvIntro, watch: pvWatch, guess: pvGuess, pairs: pvPairs, story: pvStory, act: pvAct, talk: pvTalk })[id](PV.sections.find(x => x.id === id)); wirePager(); return; }
     if (ST) { drawStage(ST.stages.find(x => x.id === id)); wirePager(); return; }
@@ -187,12 +190,13 @@
     if (ST) ST.stages.forEach(x => { desc[x.id] = () => x.blurb || ""; });
     if (MY) MY.sections.forEach(x => { desc[x.id] = () => x.blurb || ""; });
     if (PV) PV.sections.forEach(x => { desc[x.id] = () => x.blurb || ""; });
+    if (WR) WR.sections.forEach(x => { desc[x.id] = () => x.blurb || ""; });
     if (VS) VS.sections.forEach(x => { desc[x.id] = () => x.blurb || (x.m ? x.m.length + " matchups" : ""); });
     if (DB) DB.rounds.forEach((r, i) => { desc["r" + (i + 1)] = () => r.blurb || (r.motions.length > 1 ? r.motions.length + " motions to choose from · " + r.kind : r.motions[0].m); });
     const ico = { words: '<path d="M4 6h16M4 12h10M4 18h13"/>', read: '<path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/>', gram: '<path d="M12 5v14M5 12h14"/>',
       rp: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11h5M16 15h4"/>', talk: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', quiz: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/>', game: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/>' };
     const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
-    const inc = VS ? [["game", VS.sections.reduce((a, x) => a + (x.m || []).length, 0) + " head-to-head matchups"], ["talk", "You and your teacher both pick, then defend your choice"], ["rp", "Split decisions turn into timed debates"], ["quiz", "No quizzes: 100% opinions and arguments"]] : PV ? [["game", (C.flash || []).length + " phrasal verbs, each with its own animation"], ["quiz", "What’s happening? Guess the verb from the animation"], ["read", "A race-day story to complete"], ["talk", "Act it out, Simon says and questions about you"]] : MY ? [["game", MY.kind || "A murder mystery game"], ["talk", MY.suspects.length + " suspects to interrogate"], ["read", MY.evidence.length + " pieces of evidence"], ["quiz", "Deductions: must have, can’t have, might have"]] : ST ? [["game", (ST.name || "A film production game") + " · $" + ST.budget + "M budget"], ["talk", ST.stages.reduce((a, x) => a + (x.talk || []).length, 0) + " speaking tasks with timers"],
+    const inc = WR ? [["game", WR.slides.length + " slides about your year"], ["talk", "You present it, in English"], ["rp", "Questions from your audience"], ["quiz", "No quiz today: it’s your show"]] : VS ? [["game", VS.sections.reduce((a, x) => a + (x.m || []).length, 0) + " head-to-head matchups"], ["talk", "You and your teacher both pick, then defend your choice"], ["rp", "Split decisions turn into timed debates"], ["quiz", "No quizzes: 100% opinions and arguments"]] : PV ? [["game", (C.flash || []).length + " phrasal verbs, each with its own animation"], ["quiz", "What’s happening? Guess the verb from the animation"], ["read", "A race-day story to complete"], ["talk", "Act it out, Simon says and questions about you"]] : MY ? [["game", MY.kind || "A murder mystery game"], ["talk", MY.suspects.length + " suspects to interrogate"], ["read", MY.evidence.length + " pieces of evidence"], ["quiz", "Deductions: must have, can’t have, might have"]] : ST ? [["game", (ST.name || "A film production game") + " · $" + ST.budget + "M budget"], ["talk", ST.stages.reduce((a, x) => a + (x.talk || []).length, 0) + " speaking tasks with timers"],
       ["rp", (ST.cardsText || "Hire writers, cast, crew and cameras") + " · " + ST.stages.reduce((a, x) => a + (x.slots || []).reduce((b, sl) => b + sl.options.length, 0), 0) + " cards"], ["quiz", "No quizzes: decisions and speaking"]] : DB ? [["talk", DB.rounds.length + " timed debates"], ["rp", (DB.rounds.reduce((a, r) => a + r.motions.length, 0) + (DB.lightning || []).length) + " motions to argue"],
       ["read", "Debate toolkit · " + DB.kit.reduce((a, g) => a + g.p.length, 0) + " phrases"], ["quiz", "No quizzes: 100% speaking"]] : [["words", fl.length + " words with audio"], C.read && C.read.text ? ["read", "1 reading with " + (C.read.questions || []).length + " questions"] : null,
       C.grammar ? ["gram", "Grammar: " + C.grammar.title] : null, C.roleplay ? ["rp", "Role-play: " + C.roleplay.title] : null,
@@ -215,6 +219,7 @@
             <ol class="ov-list">${SECS.map((s, i) => `<li><button type="button" data-ov="${i}"><span class="ov-chk ${st.done.has(i) ? "on" : ""}" aria-hidden="true"></span><span class="ov-t"><b>${E(s.t)}</b><small>${E((desc[s.id] || (() => ""))())}</small></span><span class="ov-m ${minOf(s) === "Homework" ? "hw" : ""}">${minOf(s)}</span></button></li>`).join("")}</ol></section>
           ${gr ? `<section class="ov-gr"><h2>Grammar of the lesson</h2><p class="ov-gt">${E(gr.title)}</p>${ex[0] ? `<p class="ov-big">${bold(ex[0])}</p>` : ""}
             <ul>${ex.slice(1, 3).map(x => `<li>${bold(x)}</li>`).join("")}${gr.wrong && gr.right ? `<li class="ov-watch">Watch out: ${bold(gr.wrong)} → ${bold(gr.right)}</li>` : ""}</ul></section>` : ""}
+          ${WR && WR.how ? `<section><h2>How it works</h2><ul class="ov-q">${WR.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
           ${VS && VS.how ? `<section><h2>How it works</h2><ul class="ov-q">${VS.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
           ${PV && PV.how ? `<section><h2>How this lesson works</h2><ul class="ov-q">${PV.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
           ${MY && MY.how ? `<section><h2>How the game works</h2><ul class="ov-q">${MY.how.map(h => `<li>${E(h)}</li>`).join("")}</ul></section>` : ""}
@@ -858,6 +863,84 @@
   }
 
   // ── Mystery lesson ──
+  // ── Wrapped ──
+  const wrKey = "wrapped." + C.id;
+  const wrName = () => firstName() || WR.name || "You";
+  function wrFill(t) {
+    const s10 = G.store.get("studio.10", null) || {}, s11 = G.store.get("studio.11", null) || {}, s12 = G.store.get("studio.12", null) || {};
+    return String(t == null ? "" : t).replace(/\{name\}/g, wrName()).replace(/\{team\}/g, s10.title || s11.title || WR.teamDefault || "your team").replace(/\{game\}/g, s12.title || WR.gameDefault || "your game");
+  }
+  const wrE = t => G.esc(wrFill(t));
+  function wrCard(S, i, N) {
+    const bars = `<div class="wr-bars">${Array.from({ length: N }, (_, k) => `<span class="${k < i ? "done" : k === i ? "on" : ""}"></span>`).join("")}</div>`;
+    const eb = S.eb ? `<span class="wr-eb">${wrE(S.eb)}</span>` : "";
+    let body = "";
+    if (S.kind === "title" || S.kind === "outro") body = `${eb}<h2 class="wr-big">${wrE(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}`;
+    else if (S.kind === "stat") body = `${eb}<div class="wr-num" data-count="${+S.n}">${(+S.n).toLocaleString("en-US")}</div><p class="wr-lab">${wrE(S.label)}</p>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}`;
+    else if (S.kind === "rank") body = `${eb}<h3 class="wr-h">${wrE(S.title)}</h3><ol class="wr-rank">${S.items.map((it, k) => `<li style="--d:${k}"><b>${k + 1}</b><span><strong>${wrE(it.t)}</strong>${it.s ? `<small>${wrE(it.s)}</small>` : ""}</span></li>`).join("")}</ol>`;
+    else if (S.kind === "journey") body = `${eb}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-mods">${S.mods.map((m, k) => `<div class="wr-mod" style="--d:${k}"><span>${wrE(m.t)}</span><ul>${m.l.map(x => `<li>${wrE(x)}</li>`).join("")}</ul></div>`).join("")}</div>`;
+    else if (S.kind === "chips") body = `${eb}${S.n ? `<div class="wr-num sm" data-count="${+S.n}">${+S.n}</div>` : ""}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-chips">${S.items.map((c, k) => `<span style="--d:${k}">${wrE(c)}</span>`).join("")}</div>`;
+    else if (S.kind === "garage") {
+      const cars = (S.cars || []).map(id => { const c = G.garage && G.garage.car(id); return c ? Object.assign({}, c, ((G.store.get("studio." + id, null) || {}).design) || {}) : null; }).filter(Boolean);
+      body = `${eb}<div class="wr-num sm" data-count="${cars.length}">${cars.length}</div><h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-garage">${cars.map((c, k) => `<figure style="--d:${k}">${G.garage.svg(c)}<figcaption>${G.esc(c.name)}</figcaption></figure>`).join("")}</div>`;
+    } else if (S.kind === "team") {
+      const s10 = G.store.get("studio.10", null) || {}, s11 = G.store.get("studio.11", null) || {};
+      const res = (r, track) => `<div class="wr-tile" style="--d:${track === S.r1 ? 0 : 1}"><span>${G.esc(track)}</span><b>${r && r.p1 ? "P" + r.p1 : "Raced"}</b><small>${r && r.p1 ? (r.p1 === 1 ? "Victory!" : r.p1 <= 3 ? "Podium!" : r.p1 <= 10 ? "In the points" : "Finished the race") : "Your first season"}</small></div>`;
+      body = `${eb}<h2 class="wr-big md">${wrE(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}<div class="wr-tiles">${res(s10.result, S.r1)}${res(s11.result, S.r2)}</div>`;
+    } else if (S.kind === "duo") body = `${eb}<h3 class="wr-h">${wrE(S.title)}</h3><div class="wr-duo"><div style="--d:0"><span>${wrE(S.a.label)}</span><p>“${wrE(S.a.text)}”</p></div><div style="--d:1"><span>${wrE(S.b.label)}</span><p>“${wrE(S.b.text)}”</p></div></div>`;
+    else if (S.kind === "persona") body = `${eb}<h2 class="wr-big md">${wrE(S.big)}</h2>${S.sub ? `<p class="wr-sub">${wrE(S.sub)}</p>` : ""}<div class="wr-chips">${(S.items || []).map((c, k) => `<span style="--d:${k}">${wrE(c)}</span>`).join("")}</div>`;
+    return `${bars}<div class="wr-body">${body}</div><span class="wr-mark" aria-hidden="true">${G.esc(WR.mark || "Lingua")} · ${G.esc(WR.year || "")}</span>`;
+  }
+  function wrCount(root) {
+    root.querySelectorAll("[data-count]").forEach(el => {
+      const end = +el.dataset.count, t0 = performance.now(), D = 1300;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = end.toLocaleString("en-US"); return; }
+      const step = t => { const k = Math.min(1, (t - t0) / D), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString("en-US"); if (k < 1 && document.body.contains(el)) requestAnimationFrame(step); };
+      el.textContent = "0"; requestAnimationFrame(step);
+    });
+  }
+  function wrShow(x) {
+    const SL = WR.slides, N = SL.length;
+    let i = Math.min(+G.store.get(wrKey, 0) || 0, N - 1), notes = G.store.get("wrapped.notes", true) !== false;
+    stage.innerHTML = head(x.t, x.intro) + `
+      <div class="wr-wrap" id="wrW">
+        <div class="wr" id="wrC" tabindex="0" role="region" aria-roledescription="slide" aria-live="polite"></div>
+        <div class="wr-ctl"><button type="button" class="btn sm" id="wrPrev" aria-label="Previous slide">←</button><span class="muted" id="wrN"></span><button type="button" class="btn primary sm" id="wrNext">Next →</button>
+          <span style="flex:1"></span><label class="wr-tg"><input type="checkbox" id="wrNotes" ${notes ? "checked" : ""}> Speaking notes</label><button type="button" class="btn sm" id="wrFull">Full screen</button></div>
+        <div class="wr-say" id="wrSay" ${notes ? "" : "hidden"}></div>
+      </div>${pvPanel(x)}` + pager();
+    const card = stage.querySelector("#wrC"), say = stage.querySelector("#wrSay");
+    const draw = () => {
+      const S = SL[i];
+      card.className = "wr bg-" + (S.bg || "navy") + " k-" + S.kind; card.innerHTML = wrCard(S, i, N); void card.offsetWidth; card.classList.add("go"); wrCount(card);
+      stage.querySelector("#wrN").textContent = (i + 1) + " / " + N;
+      stage.querySelector("#wrPrev").disabled = i === 0; stage.querySelector("#wrNext").textContent = i < N - 1 ? "Next →" : "Start again";
+      say.innerHTML = S.say ? `<span class="eyebrow">Say it</span><p>${wrE(S.say)}</p>` : "";
+      G.store.set(wrKey, i);
+      if (i === N - 1 && G.game) G.game.award(20, { once: "wrapped." + C.id, label: "You watched your whole year" });
+    };
+    const go = d => { i = (i + d + N) % N; draw(); G.sfx && G.sfx("pop"); };
+    stage.querySelector("#wrPrev").onclick = () => go(-1);
+    stage.querySelector("#wrNext").onclick = () => go(1);
+    card.onclick = e => { const r = card.getBoundingClientRect(); go(e.clientX - r.left < r.width * .3 ? -1 : 1); };
+    stage.querySelector("#wrNotes").onchange = e => { notes = e.target.checked; G.store.set("wrapped.notes", notes); say.hidden = !notes; };
+    stage.querySelector("#wrFull").onclick = () => { const w = stage.querySelector("#wrW"); if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) w.requestFullscreen().catch(() => {}); };
+    const key = e => { if (!document.body.contains(card)) { document.removeEventListener("keydown", key); return; } if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && (document.fullscreenElement || e.target === card))) { e.preventDefault(); go(1); } else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); } };
+    document.addEventListener("keydown", key);
+    draw(); wireTimer(stage);
+  }
+  function wrPresent(x) {
+    stage.innerHTML = head(x.t, x.intro) + `
+      <div class="panel" style="display:grid;gap:10px"><span class="eyebrow">Your presentation plan</span><ol class="wr-plan">${(WR.plan || []).map(p => `<li><b>${G.esc(p.t)}</b> <span class="muted">${G.esc(p.m || "")}</span><br>${wrE(p.d)}</li>`).join("")}</ol></div>
+      <div class="db-kit">${(WR.kit || []).map(g => `<section class="panel"><span class="eyebrow">${G.esc(g.t)}</span><ul>${g.p.map(q => `<li>${G.esc(q)}</li>`).join("")}</ul></section>`).join("")}</div>
+      ${pvPanel(x)}
+      <div class="panel" style="display:grid;gap:10px"><span class="eyebrow">Record your presentation</span><p class="muted" style="margin:0;font-size:.92em">Record yourself presenting your year in two minutes. Next year, listen to it again!</p><div class="db-rec"></div></div>
+      <div class="db-row" style="justify-content:flex-end"><button type="button" class="btn primary" id="wrDone">${st.done.has(st.sec) ? "Season complete ✓" : "Finish the season"}</button></div>` + pager();
+    recBox(stage.querySelector(".db-rec"), "My year of English", "wrapped");
+    stage.querySelector("#wrDone").onclick = () => { passLesson("Season complete"); stage.querySelector("#wrDone").textContent = "Season complete ✓"; };
+    wireTimer(stage);
+  }
   // ── Versus ──
   const vsKey = "versus." + C.id, VT = (VS && VS.text) || {};
   const vsState = () => Object.assign({ at: {}, p: {}, own: {} }, G.store.get(vsKey, {}) || {});

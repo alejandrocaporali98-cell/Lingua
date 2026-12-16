@@ -129,7 +129,10 @@
       learned: "opinions, reasons, agreeing and disagreeing" },
     "17": { name: "Full Tank", kind: "Rally car", shape: "rally", body: "#0e7490", accent: "#f5f5f4", num: "17",
       hp: 620, top: 235, zero: 3.3, about: "Fill it up, turn up the music and go away for the weekend. Don't run out of petrol!",
-      learned: "phrasal verbs, part 2" }
+      learned: "phrasal verbs, part 2" },
+    "18": { name: "Season Champion", kind: "Championship-winning race car", shape: "f1", body: "#d4a017", accent: "#0b0f19", num: "1",
+      hp: 1050, top: 350, zero: 2.5, about: "Seventeen races, four modules, twenty-four phrasal verbs. This one is for the champion of 2026!",
+      learned: "a whole year of English" }
   };
   const MAX = { hp: 1000, top: 350 };
 

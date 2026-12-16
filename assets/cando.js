@@ -18,6 +18,7 @@ window.LINGUA_CANDO = {
   "15": ["Hacer y responder preguntas en pasado (Where were you? What were you doing?) y dar razones con because.", "Ask and answer questions about the past and give reasons with because."],
   "16": ["Dar su opinión con razones y ejemplos, y decir si está de acuerdo o no de forma educada.", "Give his opinion with reasons and examples, and agree or disagree politely."],
   "17": ["Usar 12 phrasal verbs nuevos (look for, run out of, fill up, come back, get on…) y elegir entre get in y get on.", "Use 12 new phrasal verbs (look for, run out of, fill up, come back, get on…) and choose between get in and get on."],
+  "18": ["Presentar en inglés frente a otras personas todo lo que aprendió en el año y responder sus preguntas.", "Present everything he learned this year in English to an audience, and answer their questions."],
   "101": ["Hablar de la música que le gusta y recomendarla.", "Talk about the music she loves and recommend it."],
   "102": ["Contar de qué trata una serie y recomendarla.", "Explain what a series is about and recommend it."],
   "103": ["Usar los tiempos verbales más comunes juntos y sin confundirlos.", "Use the most common tenses together without mixing them up."],

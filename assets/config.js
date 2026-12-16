@@ -32,7 +32,8 @@ window.LINGUA = {
       { id: "14", archivo: "clases/leccion-14.html", titulo: "Versus", tema: "Cars, F1, games, anime and food head to head. Choose a side and say why.", nivel: "A2", min: 60, icono: "flag", color: "#0e7490", estado: "lista", secs: 6 },
       { id: "15", archivo: "clases/leccion-15.html", titulo: "Who Stole the Trophy?", tema: "A detective game in Monaco: question four suspects, find the clues and catch the thief.", nivel: "A2", min: 60, icono: "flag", color: "#b45309", estado: "lista", secs: 6 },
       { id: "16", archivo: "clases/leccion-16.html", titulo: "Pit Stop Challenge", tema: "Give your opinion, give reasons, agree and disagree: video games, phones at school, F1 and more.", nivel: "A2", min: 60, icono: "flag", color: "#0f766e", estado: "lista", secs: 7 },
-      { id: "17", archivo: "clases/leccion-17.html", titulo: "Look For, Fill Up", tema: "Twelve more phrasal verbs, each with its own animation.", nivel: "A2", min: 60, icono: "flag", color: "#0e7490", estado: "lista", secs: 7 }
+      { id: "17", archivo: "clases/leccion-17.html", titulo: "Look For, Fill Up", tema: "Twelve more phrasal verbs, each with its own animation.", nivel: "A2", min: 60, icono: "flag", color: "#0e7490", estado: "lista", secs: 7 },
+      { id: "18", archivo: "clases/leccion-18.html", titulo: "2026 Wrapped", tema: "Your year of English, Wrapped. Present it to your audience!", nivel: "A2", min: 60, icono: "flag", color: "#c8102e", estado: "lista", secs: 2 }
     ]},
     // ── Ada (in lesson order; new lessons go at the end of the last module) ──
     { titulo: "Module 1 · Getting started", owner: "Ada", lecciones: [
