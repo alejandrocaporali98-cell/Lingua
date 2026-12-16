@@ -92,13 +92,20 @@
 <body>
 <div class="bar"><button type="button" id="pdf">Guardar como PDF</button></div>
 <main class="sheet" id="doc"></main>
+<script src="assets/cando.js"></script>
 <script>
 (function () {
   const doc = document.getElementById("doc");
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const dec = s => { try { const b = atob(s.replace(/-/g, "+").replace(/_/g, "/")); return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0)))); } catch (e) { return null; } };
-  const D = dec(new URLSearchParams(location.search).get("d") || "");
+  // ?z= is the same data, deflate-compressed, so the link is short enough for WhatsApp
+  const inflate = async s => { try { const b = Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    const out = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text(); return JSON.parse(out); } catch (e) { return null; } };
   document.getElementById("pdf").onclick = () => window.print();
+  const qp = new URLSearchParams(location.search);
+  (qp.get("z") ? inflate(qp.get("z")) : Promise.resolve(dec(qp.get("d") || ""))).then(render);
+  function render(D) {
+  const CAN = window.LINGUA_CANDO || {}, can = x => /^\d+$/.test(String(x)) ? ((CAN[x] || [])[0] || "") : x;
   if (!D) { doc.innerHTML = `<p class="empty">Este reporte necesita su enlace completo. Pide a tu maestro que te lo vuelva a enviar.</p>`; return; }
   if (D.acc) { document.documentElement.style.setProperty("--acc", D.acc); }
   if (D.accSoft) { document.documentElement.style.setProperty("--acc-soft", D.accSoft); }
@@ -130,13 +137,14 @@
 
 
     <section><h2><span class="n">04</span>Lo que aprendió</h2><p class="lead">${esc(D.learnLead)}</p>
-      <div class="mods">${D.mods.map(m => `<div class="mod"><h3><span>${esc(m.k)}</span>${esc(m.t)}</h3><ul>${m.l.map(l => `<li><b>${esc(l[0])}${/[.?!]$/.test(l[0]) ? "" : "."}</b> ${esc(l[1])}</li>`).join("")}</ul></div>`).join("")}</div>
+      <div class="mods">${D.mods.map(m => `<div class="mod"><h3><span>${esc(m.k)}</span>${esc(m.t)}</h3><ul>${m.l.map(l => `<li><b>${esc(l[0])}${/[.?!]$/.test(l[0]) ? "" : "."}</b> ${esc(can(l[1]))}</li>`).join("")}</ul></div>`).join("")}</div>
       <p class="sub2">Gramática trabajada</p><div class="gram">${D.gram.map(g => `<span>${esc(g)}</span>`).join("")}</div></section>
 
 
     <div class="close"><p>${esc(D.close)}</p><div class="sign"><div><b>Lingua</b>Clases de inglés</div><div>${esc(D.fecha)}</div></div></div>
     <div class="foot"><span>Reporte de fin de semestre · ${esc(D.n)}</span><span>Niveles según el Marco Común Europeo de Referencia (MCER)</span></div>`;
   } catch (e) { doc.innerHTML = `<p class="empty">No se pudo abrir este reporte. Pide a tu maestro que te vuelva a enviar el enlace.</p>`; }
+  }
 })();
 </script>
 </body>
