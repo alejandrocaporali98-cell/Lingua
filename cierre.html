@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clases de Inglés · Reporte de fin de semestre</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  /* End-of-term report for families. The page is only a template: the student's data travels inside the link (?d=), never in the site's files. */
+  :root { --ink: #1b1a17; --ink2: #3d3a34; --mute: #77716a; --line: #e4dfd5; --line2: #cfc8bb; --paper: #fffdf9; --bg: #ece8e0; --soft: #f6f3ed; --acc: #1f3a5f; --acc-soft: #f3ece9; --brass: #a8885a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body { font-family: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, .serif { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 500; }
+  .bar { max-width: 816px; margin: 18px auto 0; display: flex; justify-content: flex-end; gap: 8px; padding: 0 12px; }
+  .bar button { font: inherit; font-size: 14px; font-weight: 700; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; min-height: 44px; }
+  .sheet { width: 816px; max-width: 100%; margin: 12px auto 30px; background: var(--paper); box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 40px rgba(40,30,10,.10); padding: 34px 60px 40px; }
+  .eb { font-size: 9px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+  .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+  .brand i { width: 22px; height: 22px; border-radius: 6px; background: var(--acc); display: inline-block; }
+  .main { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 26px 0 22px; border-bottom: 3px double var(--line2); }
+  .main h1 { font-size: 42px; line-height: 1.04; letter-spacing: -.015em; margin-top: 8px; }
+  .main .sub { margin-top: 8px; font-size: 12px; color: var(--ink2); }
+  .meta { display: grid; grid-auto-flow: column; gap: 28px; text-align: right; } .meta .eb { white-space: nowrap; }
+  .meta b { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 26px; line-height: 1.1; margin-top: 4px; color: var(--acc); }
+  .meta small { display: block; font-size: 10.5px; color: var(--mute); margin-top: 2px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--line); }
+  .kpi { padding: 16px 12px 14px 0; } .kpi + .kpi { padding-left: 14px; border-left: 1px solid var(--line); }
+  .kpi b { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+  .kpi span { display: block; font-size: 10.5px; color: var(--ink2); margin-top: 6px; font-weight: 600; line-height: 1.3; }
+  .kpi.att b { font-size: 18px; line-height: 1.2; color: var(--acc); }
+  section { padding: 24px 0 4px; }
+  section h2 { break-after: avoid; page-break-after: avoid; }
+  .lvl, .ev, .ev tr, .two, .facts, .mod, .gram, .close, .kpis, .top, .main { break-inside: avoid; page-break-inside: avoid; }
+  section h2 { font-size: 22px; letter-spacing: -.01em; display: flex; align-items: baseline; gap: 12px; }
+  section h2 .n { font-family: "Plus Jakarta Sans", sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .2em; color: var(--acc); }
+  .lead { font-size: 12.5px; color: var(--ink2); line-height: 1.6; margin-top: 8px; max-width: 64ch; }
+  .lvl { display: grid; grid-template-columns: 120px 1fr; gap: 22px; align-items: center; margin-top: 12px; padding: 14px 20px; background: var(--acc-soft); border-left: 3px solid var(--acc); }
+  .lvl .big { font-family: "Fraunces", Georgia, serif; font-size: 54px; line-height: .9; color: var(--acc); }
+  .lvl .big small { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--ink2); margin-top: 8px; }
+  .lvl p { font-size: 12.5px; line-height: 1.6; color: var(--ink2); } .lvl p b { color: var(--ink); }
+  .mods { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; margin-top: 14px; }
+  .mod h3 { font-size: 14.5px; padding-bottom: 6px; border-bottom: 1px solid var(--line2); }
+  .mod h3 span { font-family: "Plus Jakarta Sans", sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); display: block; margin-bottom: 3px; }
+  .mod ul { list-style: none; } .mod li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; line-height: 1.45; color: var(--ink2); }
+  .mod li b { color: var(--ink); font-weight: 700; }
+  .gram { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; } .gram span { font-size: 11px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--line2); border-radius: 99px; color: var(--ink2); background: var(--paper); }
+  .sub2 { font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin-top: 18px; }
+  table.ev { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .ev th { text-align: left; font-size: 9px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); padding: 0 0 8px; border-bottom: 1px solid var(--ink); }
+  .ev td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 11.5px; line-height: 1.5; color: var(--ink2); }
+  .ev td:first-child { width: 30%; font-weight: 700; color: var(--ink); font-size: 12.5px; padding-right: 14px; }
+  .ev td:first-child small { display: block; font-weight: 500; color: var(--mute); font-size: 10.5px; }
+  .ev td.r { width: 26%; padding-right: 14px; }
+  .scale { display: flex; gap: 3px; margin-bottom: 6px; } .scale i { flex: 1; height: 6px; border-radius: 2px; background: var(--line); } .scale i.on { background: var(--acc); }
+  .ev .lab { font-weight: 800; color: var(--ink); font-size: 12px; }
+  .scl { font-size: 10px; color: var(--mute); padding-top: 8px; }
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; margin-top: 14px; }
+  .pts { list-style: none; } .pts li { padding: 10px 0 10px 20px; border-top: 1px solid var(--line); position: relative; font-size: 11.5px; line-height: 1.55; color: var(--ink2); }
+  .pts li:first-child { border-top: 0; } .pts li b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 2px; }
+  .pts li::before { content: ""; position: absolute; left: 0; top: 16px; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+  .pts.opp li::before { background: none; border: 2px solid var(--brass); width: 6px; height: 6px; }
+  .col h3 { font-size: 15px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; margin-top: 14px; border-top: 1px solid var(--ink); }
+  .fact { padding: 12px 0; border-bottom: 1px solid var(--line); } .fact .eb { display: block; margin-bottom: 4px; }
+  .fact b { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 20px; color: var(--acc); } .fact p { font-size: 11.5px; color: var(--ink2); line-height: 1.5; margin-top: 2px; }
+  .close { margin-top: 26px; padding: 22px 26px; background: var(--soft); border-top: 3px double var(--line2); }
+  .close p { font-family: "Fraunces", Georgia, serif; font-size: 15px; line-height: 1.6; color: var(--ink); }
+  .sign { margin-top: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; font-size: 11px; color: var(--ink2); }
+  .sign b { display: block; font-size: 13px; color: var(--ink); }
+  .foot { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 9.5px; color: var(--mute); letter-spacing: .04em; }
+  .empty { padding: 80px 20px; text-align: center; font-size: 14px; color: var(--ink2); }
+  @media (max-width: 760px) {
+    .sheet { padding: 24px 20px 30px; margin-top: 0; box-shadow: none; }
+    .main { flex-direction: column; align-items: flex-start; } .main h1 { font-size: 32px; } .meta { text-align: left; }
+    .kpis { grid-template-columns: repeat(2, 1fr); } .kpi + .kpi { padding-left: 0; border-left: 0; } .kpi:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); } .kpi.att { grid-column: span 2; padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .mods, .two, .facts { grid-template-columns: 1fr; } .lvl { grid-template-columns: 1fr; gap: 10px; }
+    .ev td:first-child { width: 36%; } .ev td.r { width: auto; } .ev .desc { display: block; }
+    table.ev, .ev tbody, .ev tr { display: block; } .ev thead { display: none; } .ev td { display: block; width: auto !important; border-bottom: 0; padding: 4px 0; } .ev tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  }
+  @media print {
+    @page { size: letter; margin: 13mm 0 12mm; }
+    :root { --paper: #fff; --soft: #f6f4f0; } html, body { background: #fff; } .bar { display: none; }
+    .sheet { width: auto; margin: 0; box-shadow: none; padding: 0 56px; }
+    .mods { break-before: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" id="pdf">Guardar como PDF</button></div>
+<main class="sheet" id="doc"></main>
+<script>
+(function () {
+  const doc = document.getElementById("doc");
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const dec = s => { try { const b = atob(s.replace(/-/g, "+").replace(/_/g, "/")); return JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0)))); } catch (e) { return null; } };
+  const D = dec(new URLSearchParams(location.search).get("d") || "");
+  document.getElementById("pdf").onclick = () => window.print();
+  if (!D) { doc.innerHTML = `<p class="empty">Este reporte necesita su enlace completo. Pide a tu maestro que te lo vuelva a enviar.</p>`; return; }
+  if (D.acc) { document.documentElement.style.setProperty("--acc", D.acc); }
+  if (D.accSoft) { document.documentElement.style.setProperty("--acc-soft", D.accSoft); }
+  document.title = "Reporte de fin de semestre · " + (D.n || "");
+  try {
+  const scale = v => `<div class="scale" aria-hidden="true">${[1, 2, 3, 4].map(k => `<i class="${k <= v ? "on" : ""}"></i>`).join("")}</div>`;
+  doc.innerHTML = `
+    <div class="top"><span class="brand"><i></i>Lingua</span><span class="eb">Clases de inglés · ${esc(D.per)}</span></div>
+    <div class="main">
+      <div><span class="eb">Reporte de fin de semestre</span><h1>${esc(D.n)}</h1><p class="sub">${esc(D.prog)} · ${esc(D.mod)}</p></div>
+      <div class="meta"><div><span class="eb">Nivel al cierre</span><b>${esc(D.lvl)}</b><small>${esc(D.lvlT)}</small></div><div><span class="eb">Fecha</span><b>${esc(D.fechaC || D.fecha)}</b><small>${esc(D.per)}</small></div></div>
+    </div>
+    <div class="kpis">${D.kpi.map(k => `<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}<div class="kpi att"><b>${esc(D.att[0])}</b><span>${esc(D.att[1])}</span></div></div>
+
+    <section><h2><span class="n">01</span>Nivel alcanzado</h2>
+      <div class="lvl"><div class="big">${esc(D.lvl)}<small>${esc(D.lvlT)}</small></div><p>${esc(D.lvlD)}</p></div></section>
+
+
+    <section><h2><span class="n">02</span>Evaluación por habilidad</h2><p class="lead">${esc(D.evLead)}</p>
+      <table class="ev"><thead><tr><th>Habilidad</th><th>Desempeño</th><th>Observaciones</th></tr></thead>
+        <tbody>${D.ev.map(e => `<tr><td>${esc(e.h)}<small>${esc(e.en)}</small></td><td class="r">${scale(e.v)}<span class="lab">${esc(e.l)}</span></td><td class="desc">${esc(e.d)}</td></tr>`).join("")}</tbody>
+        </table><p class="scl">Escala: En desarrollo · Bien · Muy bien · Sobresaliente</p></section>
+
+
+    <section><h2><span class="n">03</span>Fortalezas y área de mejora</h2>
+      <div class="two"><div class="col"><h3>Fortalezas</h3><ul class="pts">${D.st.map(p => `<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join("")}</ul></div>
+        <div class="col"><h3>Área de mejora</h3><ul class="pts opp">${D.ar.map(p => `<li><b>${esc(p[0])}</b>${esc(p[1])}</li>`).join("")}</ul></div></div>
+      <div class="facts">${D.facts.map(f => `<div class="fact"><span class="eb">${esc(f[0])}</span><b>${esc(f[1])}</b><p>${esc(f[2])}</p></div>`).join("")}</div></section>
+
+
+    <section><h2><span class="n">04</span>Lo que aprendió</h2><p class="lead">${esc(D.learnLead)}</p>
+      <div class="mods">${D.mods.map(m => `<div class="mod"><h3><span>${esc(m.k)}</span>${esc(m.t)}</h3><ul>${m.l.map(l => `<li><b>${esc(l[0])}${/[.?!]$/.test(l[0]) ? "" : "."}</b> ${esc(l[1])}</li>`).join("")}</ul></div>`).join("")}</div>
+      <p class="sub2">Gramática trabajada</p><div class="gram">${D.gram.map(g => `<span>${esc(g)}</span>`).join("")}</div></section>
+
+
+    <div class="close"><p>${esc(D.close)}</p><div class="sign"><div><b>Lingua</b>Clases de inglés</div><div>${esc(D.fecha)}</div></div></div>
+    <div class="foot"><span>Reporte de fin de semestre · ${esc(D.n)}</span><span>Niveles según el Marco Común Europeo de Referencia (MCER)</span></div>`;
+  } catch (e) { doc.innerHTML = `<p class="empty">No se pudo abrir este reporte. Pide a tu maestro que te vuelva a enviar el enlace.</p>`; }
+})();
+</script>
+</body>
+</html>
