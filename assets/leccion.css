@@ -866,7 +866,8 @@ body.present .ov-side { position: static; }
 .wr-lane:last-child { border-bottom: 2px dashed rgba(255,255,255,.18); }
 .wr-lane-in { display: flex; width: max-content; gap: clamp(18px, 3vw, 46px); padding-left: clamp(18px, 3vw, 46px); }
 .wr.go .wr-lane-in { animation: wr-parade var(--sp) linear infinite; animation-delay: calc(var(--d) * -4s); }
-@keyframes wr-parade { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+/* The cars face left, so the parade moves left */
+@keyframes wr-parade { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .wr-lane figure { margin: 0; width: clamp(96px, 13vw, 180px); display: grid; gap: 0; text-align: center; }
 .wr-lane .car-svg { width: 100%; height: auto; } .wr-lane figcaption { font-size: clamp(.55em, .95vw, .78em); font-weight: 800; opacity: .8; margin-top: -4px; }
 .wr.go .wr-lane { animation: wr-lanein .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--t0) + .35s + var(--d) * 120ms); }
