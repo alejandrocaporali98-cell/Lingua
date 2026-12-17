@@ -39,7 +39,7 @@ def test():
         F = env.device("F", 1100, 1000); F.goto(url); F.wait_for_timeout(900)
         txt = F.inner_text("#doc")
         for part in ["CLASES DE INGLÉS", "Reporte de avance", "EMILIANO SÁNCHEZ", "Evaluación del periodo", "Asistencia", "3 de 4 clases", "Tareas a tiempo", "Constancia", "Nivel actual", "Lecciones aprobadas", "Calendario de práctica", "Mejor logro", "Meta para el siguiente periodo", "Folio ES-", "Preparado por", "Emiliano tomó 3 clases (faltó a 1)", "Lo que practicó entre clases", "Frases dichas bien con el micrófono",
-                     "Lecciones", "65% → 85%", "Lo que vimos en cada clase", "wheel", "Lo que ya puede hacer en inglés", "Presentarse solo", "Describir un auto", "Ahora está aprendiendo a", "Antes y ahora", "Nivel inicial A2", "Trabaja con lecciones de nivel", "Cómo apoyarlo en casa", "carrera de F1", "un auto nuevo en su perfil", "Faltó", "Tareas", "Entregada", "Pendiente", "90",
+                     "Lecciones", "65% → 85%", "Lo que vimos en cada clase", "wheel", "Lo que ya puede hacer en inglés", "Presentarse: decir su nombre", "Describir un auto", "Ahora está aprendiendo a", "Antes y ahora", "Nivel inicial A2", "Trabaja con lecciones de nivel", "Cómo apoyarlo en casa", "carrera de F1", "un auto nuevo en su perfil", "Faltó", "Tareas", "Entregada", "Pendiente", "90",
                      "Para repasar", "My uncle has an Xbox.", "has", "Próximos pasos", "Continuar con la lección", "Comentario del instructor", "Ya se presenta solo", "Clases de inglés"]:
             check(part.lower() in txt.lower(), f"report shows “{part}”")
         check("Described his dream car" not in txt, "the Spanish report leaves out the teacher's notes written in English")
