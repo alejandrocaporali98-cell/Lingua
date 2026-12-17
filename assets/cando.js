@@ -1,7 +1,7 @@
 // Lingua · what a student can do after passing each lesson, in plain words for families.
 // Used by the family report (informe.html): [Spanish, English].
 window.LINGUA_CANDO = {
-  "01": ["Presentarse solo: decir su nombre, su edad, de dónde es y qué le gusta.", "Introduce himself: his name, age, where he’s from and what he likes."],
+  "01": ["Presentarse: decir su nombre, su edad, de dónde es y qué le gusta.", "Introduce himself: his name, age, where he’s from and what he likes."],
   "02": ["Describir un auto o un objeto con colores y características, y decir precios y números grandes.", "Describe a car or an object with colours and features, and say prices and big numbers."],
   "03": ["Contar su rutina diaria, decir la hora y qué tan seguido hace las cosas.", "Talk about his daily routine, tell the time and say how often he does things."],
   "04": ["Dar su opinión sobre series, anime o películas, explicar por qué y estar de acuerdo o no con cortesía.", "Give his opinion on shows and films, explain why, and agree or disagree politely."],

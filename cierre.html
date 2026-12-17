@@ -25,58 +25,57 @@
   .org span { display: block; font-family: "Source Sans 3", Arial, sans-serif; font-size: 11px; color: var(--ink2); margin-top: 5px; }
   .doc-id { text-align: right; font-family: "Source Sans 3", Arial, sans-serif; font-size: 10.5px; color: var(--ink2); line-height: 1.45; }
   .head + .thin { height: 0; border-top: 1px solid var(--acc); margin-top: 2px; }
-  h1 { text-align: center; font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 22px 0 18px; }
+  h1 { text-align: center; font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 14px 0 8px; }
 
   /* section bands */
-  .band { background: var(--band); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 4px 8px; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; margin-top: 22px; break-after: avoid; page-break-after: avoid; }
+  .band { background: var(--band); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 4px 8px; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; margin-top: 14px; break-after: avoid; page-break-after: avoid; }
   .blk { break-inside: avoid; page-break-inside: avoid; }
-  p.txt { margin-top: 9px; text-align: justify; hyphens: auto; }
+  p.txt { margin-top: 7px; }
 
   /* tables */
   table { width: 100%; border-collapse: collapse; }
   th, td { border: 1px solid var(--rule); padding: 5px 8px; vertical-align: top; text-align: left; }
   th { background: var(--band); font-size: 10px; font-weight: 700; color: var(--ink); }
   .grid { margin-top: 0; border-top: 0; }
-  .grid td { width: 33.33%; padding: 5px 8px 6px; }
+  .grid td { width: 33.33%; padding: 4px 8px 5px; }
   .grid tr:first-child td { border-top: 0; }
   .lbl { display: block; font-size: 9.5px; color: var(--mute); line-height: 1.2; margin-bottom: 1px; }
   .grid b { font-weight: 600; font-size: 12.5px; }
 
   .cefr { margin-top: 10px; table-layout: fixed; }
   .cefr th, .cefr td { text-align: center; }
-  .cefr td { font-size: 13px; font-weight: 600; padding: 6px 4px; color: var(--mute); }
+  .cefr td { font-size: 13px; font-weight: 600; padding: 4px 4px; color: var(--mute); }
   .cefr td.on { background: var(--acc); color: #fff; }
   .cefr td small { display: block; font-family: "Source Sans 3", Arial, sans-serif; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 
-  .ev { margin-top: 10px; }
-  .ev th.g, .ev td.g { width: 64px; text-align: center; vertical-align: middle; }
+  .ev { margin-top: 8px; } .ev td { padding: 4px 8px; }
+  .ev th.g, .ev td.g { width: 56px; text-align: center; vertical-align: middle; }
   .ev th.g { font-size: 9px; line-height: 1.15; padding: 5px 2px; }
   .ev td.g { font-size: 15px; font-family: "Source Sans 3", Arial, sans-serif; font-weight: 700; }
-  .ev td.h { width: 132px; } .ev td.h b { display: block; font-weight: 600; } .ev td.h i { font-size: 10.5px; color: var(--mute); }
-  .ev td.o { font-size: 11px; line-height: 1.45; color: var(--ink2); }
+  .ev td.h { width: 118px; } .ev td.h b { display: block; font-weight: 600; } .ev td.h i { font-size: 10.5px; color: var(--mute); }
+  .ev td.o { font-size: 10.5px; line-height: 1.4; color: var(--ink2); }
   .note { font-family: "Source Sans 3", Arial, sans-serif; font-size: 9.5px; color: var(--mute); margin-top: 4px; }
   .evm { display: none; }
 
-  .cm { margin-top: 10px; table-layout: fixed; }
-  .cm td { font-size: 11.5px; line-height: 1.5; padding: 7px 9px; }
-  .cm ol { padding-left: 16px; } .cm li + li { margin-top: 6px; } .cm li b { font-weight: 600; }
-  .gen td { font-size: 11.5px; } .gen td:first-child { width: 30%; } .gen td:nth-child(2) { width: 18%; font-weight: 600; }
-  .gen { margin-top: -1px; }
+  .cm { margin-top: 10px; }
+  .cm th { width: 24%; font-size: 10.5px; padding: 7px 9px; }
+  .cm td { font-size: 11.5px; line-height: 1.4; padding: 5px 9px; }
+  .cm tr { break-inside: avoid; page-break-inside: avoid; } .cm ol { padding-left: 16px; } .cm li + li { margin-top: 3px; } .cm b { font-weight: 600; }
+  .grid .sub { font-size: 11px; color: var(--ink2); }
 
   .ct { margin-top: 10px; }
-  .ct td { font-size: 11px; line-height: 1.4; padding: 4px 8px; }
-  .ct td.m { width: 24%; font-weight: 600; background: #f7f7f5; }
-  .ct td.m span { display: block; font-family: "Source Sans 3", Arial, sans-serif; font-size: 9.5px; font-weight: 400; color: var(--mute); }
-  .ct td.t { width: 30%; } .ct tr { break-inside: avoid; page-break-inside: avoid; }
+  .ct td { font-size: 10.5px; line-height: 1.3; padding: 2.5px 8px; }
+  .ct td.t { width: 21%; font-weight: 600; } .ct tr { break-inside: avoid; page-break-inside: avoid; }
+  .ct tr.ctg td { background: #f4f4f2; font-family: "Source Sans 3", Arial, sans-serif; font-size: 10px; font-weight: 700; padding: 3px 8px; }
+  .ct tr.ctg td span { margin: 0 6px; color: var(--mute); font-weight: 400; }
   .tot { font-family: "Source Sans 3", Arial, sans-serif; font-size: 10.5px; color: var(--ink2); margin-top: 6px; }
   .tot b { color: var(--ink); }
 
-  .sign { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 40px; }
+  .sign { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 30px; }
   .sign .dt { font-size: 11.5px; color: var(--ink2); }
   .sign .ln { width: 240px; text-align: center; border-top: 1px solid var(--ink); padding-top: 5px; font-size: 12px; }
   .sign .ln span { display: block; font-family: "Source Sans 3", Arial, sans-serif; font-size: 10px; color: var(--mute); }
   .foot { margin-top: 26px; padding-top: 6px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 12px; font-size: 9px; color: var(--mute); }
-  .hd2, .ct tr.ctg { display: none; }
   .empty { padding: 80px 20px; text-align: center; font-size: 15px; color: var(--ink2); }
 
   @media (max-width: 760px) {
@@ -90,17 +89,15 @@
     .ev { display: none; } .evm { display: block; }
     .evm td.k { width: 42%; } .evm td b { font-weight: 600; display: block; } .evm td i { font-size: 10.5px; color: var(--mute); } .evm .r { font-weight: 600; }
     .evm td.o { font-size: 11.5px; color: var(--ink2); }
-    .cm, .cm tbody, .cm tr { display: block; } .cm th, .cm td { display: block; border-top: 0; } .cm thead tr th + th { display: none; }
-    .cm .hd2 { display: block !important; background: var(--band); font-family: "Source Sans 3", Arial, sans-serif; font-size: 10px; font-weight: 700; padding: 5px 8px; border: 1px solid var(--rule); border-top: 0; }
-    .ct td.m, .ct th:first-child { display: none; } .ct td.t { width: 38%; }
-    .ct tr.ctg { display: table-row; } .ct tr.ctg td { background: var(--band); font-weight: 600; font-size: 11.5px; }
-    .ct tr.ctg td span { font-family: "Source Sans 3", Arial, sans-serif; font-weight: 400; font-size: 10px; color: var(--mute); margin-left: 6px; }
+    .ct td.t { width: 36%; } .cm th { width: 32%; }
     .sign { flex-direction: column; align-items: flex-start; } .foot { flex-direction: column; }
   }
   @media print {
-    @page { size: letter; margin: 14mm 0 13mm; }
+    @page { size: letter; margin: 13mm 14mm 14mm;
+      @bottom-left { content: "Lingua · Reporte de fin de año"; font: 8.5px "Source Sans 3", Arial, sans-serif; color: #6b6b6b; }
+      @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 8.5px "Source Sans 3", Arial, sans-serif; color: #6b6b6b; } }
     html, body { background: #fff; } .bar { display: none; }
-    .sheet { width: auto; margin: 0; box-shadow: none; padding: 0 54px; }
+    .sheet { width: auto; margin: 0; box-shadow: none; padding: 0; }
   }
 </style>
 </head>
@@ -129,7 +126,7 @@
       const K = D.kpi || [], kv = i => (K[i] || [])[0] || "";
       const GR = ["En desarrollo", "Bien", "Muy bien", "Sobresaliente"];
       const LV = ["A1", "A2", "B1", "B2", "C1", "C2"];
-      const dot = s => /[.?!]$/.test(s) ? s : s + ".";
+      const dot = s => /[.?!…]$/.test(s) ? s : s + ".";
       const fact = name => (D.facts || []).find(f => f[0] === name) || null;
       const cell = (l, v, span, cls) => `<td${span ? ` colspan="${span}"` : ""}${cls ? ` class="${cls}"` : ""}><span class="lbl">${esc(l)}</span><b>${esc(v)}</b></td>`;
       let lessons = 0; (D.mods || []).forEach(m => lessons += m.l.length);
@@ -137,15 +134,14 @@
       doc.innerHTML = `
       <div class="head">
         <div class="org"><b>Lingua</b><span>Clases de inglés</span></div>
-        <div class="doc-id">Reporte de evaluación<br>${esc(D.per)}<br>Emitido el ${esc(D.fecha)}</div>
       </div><div class="thin"></div>
       <h1>Reporte de fin de año</h1>
 
       <div class="blk"><div class="band">1. Datos del alumno</div>
       <table class="grid"><tbody>
-        <tr>${cell("Alumno", D.n)}${cell("Periodo", D.per)}${cell("Fecha de emisión", D.fecha, 0, "w")}</tr>
-        <tr>${cell("Programa", D.prog, 2)}${cell("Modalidad", D.mod)}</tr>
-        <tr>${cell("Nivel al cierre (MCER)", D.lvl + (D.lvlT ? " · " + D.lvlT : ""))}${cell("Lecciones completadas", kv(0) || lessons)}${cell("Asistencia", (D.att || [])[0])}</tr>
+        <tr>${cell("Alumno", D.n)}${cell("Periodo", D.per)}${cell("Nivel al cierre (MCER)", D.lvl + (D.lvlT ? " · " + D.lvlT : ""), 0, "w")}</tr>
+        <tr>${cell("Programa", D.prog, 2)}${cell("Modalidad", D.mod, 0, "w")}</tr>
+        <tr>${cell("Lecciones completadas", kv(0) || lessons, 0, "w")}<td colspan="2"><span class="lbl">Asistencia</span><b>${esc((D.att || [])[0])}</b>${(D.att || [])[1] ? ` <span class="sub">${esc(D.att[1])}</span>` : ""}</td></tr>
       </tbody></table></div>
 
       <div class="blk"><div class="band">2. Nivel alcanzado</div>
@@ -158,28 +154,26 @@
       <table class="ev"><thead><tr><th>Habilidad</th>${GR.map(g => `<th class="g">${g}</th>`).join("")}<th>Observaciones</th></tr></thead>
         <tbody>${D.ev.map(e => `<tr><td class="h"><b>${esc(e.h)}</b><i>${esc(e.en)}</i></td>${GR.map((g, k) => `<td class="g">${k + 1 === e.v ? "✓" : ""}</td>`).join("")}<td class="o">${esc(e.d)}</td></tr>`).join("")}</tbody></table>
       <table class="ev evm"><tbody>${D.ev.map(e => `<tr><td class="k"><b>${esc(e.h)}</b><i>${esc(e.en)}</i></td><td class="r">${esc(e.l)}</td></tr><tr><td class="o" colspan="2">${esc(e.d)}</td></tr>`).join("")}</tbody></table>
-      <p class="note">Escala de desempeño: En desarrollo, Bien, Muy bien, Sobresaliente.</p></div>
+</div>
 
-      <div class="blk"><div class="band">4. Comentarios</div>
-      <table class="cm"><thead><tr><th>Fortalezas</th><th>Área de mejora</th></tr></thead><tbody><tr>
-        <td><ol>${D.st.map(p => `<li><b>${esc(dot(p[0]))}</b> ${esc(p[1])}</li>`).join("")}</ol></td>
-        <td class="hd2">Área de mejora</td>
-        <td><ol>${D.ar.map(p => `<li><b>${esc(dot(p[0]))}</b> ${esc(p[1])}</li>`).join("")}</ol></td>
-      </tr></tbody></table>
-      <table class="gen"><tbody>${(D.facts || []).map(f => `<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join("")}</tbody></table></div>
+      <div class="band">4. Comentarios</div>
+      <table class="cm"><tbody>
+        <tr><th>Fortalezas</th><td><ol>${D.st.map(p => `<li><b>${esc(dot(p[0]))}</b> ${esc(p[1])}</li>`).join("")}</ol></td></tr>
+        <tr><th>Área de mejora</th><td>${D.ar.map(p => `<p><b>${esc(dot(p[0]))}</b> ${esc(p[1])}</p>`).join("")}</td></tr>
+        ${(D.facts || []).map(f => `<tr><th>${esc(f[0])}</th><td><b>${esc(dot(f[1]))}</b> ${esc(f[2])}</td></tr>`).join("")}
+      </tbody></table>
 
       <div class="band">5. Contenidos del año</div>
-      <p class="txt">${esc(D.learnLead)}</p>
-      <table class="ct"><thead><tr><th>Módulo</th><th>Lección</th><th>Lo que aprendió</th></tr></thead><tbody>
-        ${D.mods.map(m => `<tr class="ctg"><td colspan="3">${esc(m.t)}<span>${esc(m.k)}</span></td></tr>` + m.l.map((l, i) => `<tr>${i === 0 ? `<td class="m" rowspan="${m.l.length}">${esc(m.t)}<span>${esc(m.k)}</span></td>` : ""}<td class="t">${esc(l[0])}</td><td>${esc(dot(can(l[1])))}</td></tr>`).join("")).join("")}
+      <p class="txt">${esc(D.learnLead)}${K.length > 2 ? ` En total, sumó ${esc(K.slice(2).map(k => k[0] + " " + k[1]).join(" y "))}.` : ""}</p>
+      <table class="ct"><thead><tr><th>Lección</th><th>Lo que aprendió</th></tr></thead><tbody>
+        ${D.mods.map(m => `<tr class="ctg"><td colspan="2">${esc(m.k)}<span>·</span>${esc(m.t)}</td></tr>` + m.l.map((l, i) => `<tr><td class="t">${esc(l[0])}</td><td>${esc(dot(can(l[1])))}</td></tr>`).join("")).join("")}
       </tbody></table>
       <p class="tot"><b>Gramática trabajada:</b> ${esc(D.gram.join("; "))}.</p>
-      <p class="tot"><b>Totales del año:</b> ${K.map(k => esc(k[0] + " " + k[1])).join(" · ")}.</p>
 
       <div class="blk"><div class="band">6. Comentario final</div>
       <p class="txt">${esc(D.close)}</p>
       <div class="sign"><div class="dt">${esc(D.fecha)}</div><div class="ln">Lingua<span>Clases de inglés</span></div></div></div>
-      <div class="foot"><span>Lingua · Reporte de fin de año · ${esc(D.n)}</span><span>Niveles según el Marco Común Europeo de Referencia para las Lenguas (MCER)</span></div>`;
+`;
     } catch (e) { doc.innerHTML = `<p class="empty">No se pudo abrir este reporte. Pide a tu maestro que te vuelva a enviar el enlace.</p>`; }
   }
 })();
