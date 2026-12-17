@@ -62,5 +62,6 @@ window.LINGUA_CANDO = {
   "318": ["Comparar y evaluar con precisión, defender una opinión y rebatir otra hablando de música a fondo.", "Compare and evaluate precisely, defend an opinion and push back, talking about music in depth."],
   "319": ["Hablar a fondo de producción, composición y colaboraciones, y defender su postura con ejemplos concretos.", "Talk in depth about production, songwriting and collaborations, and defend a position with concrete examples."],
   "401": ["Comparar y evaluar películas con precisión, defender una opinión y rebatir otra.", "Compare and evaluate films precisely, defend an opinion and push back."],
-  "402": ["Analizar escenas, actuaciones y oficio cinematográfico, y defender su postura con ejemplos concretos.", "Analyse scenes, performances and film craft, and defend a position with concrete examples."]
+  "402": ["Analizar escenas, actuaciones y oficio cinematográfico, y defender su postura con ejemplos concretos.", "Analyse scenes, performances and film craft, and defend a position with concrete examples."],
+  "403": ["Comparar películas, franquicias y frases célebres, y argumentar sus decisiones como futuro cineasta.", "Compare films, franchises and famous lines, and argue his choices as a future filmmaker."]
 };
